@@ -77,6 +77,13 @@ details.tbl td,details.tbl th{text-align:left;font-weight:400;padding:.25rem .4r
 .xrow p{margin:0 0 .9rem;font-size:.86rem;color:var(--ink-2);padding-left:.9rem;border-left:2px solid var(--wash)}
 .xhead{display:grid;grid-template-columns:1fr 1.4rem 1fr;gap:.6rem;font:500 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);padding-bottom:.7rem}
 
+/* the guide on this page */
+.guide{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;padding:2rem 0;border-bottom:1px solid var(--ink);align-items:center}
+.guide h2{font:800 1.45rem/1.15 var(--serif);margin:.3rem 0 .4rem}
+.guide .lede2{font-size:1.05rem;margin:0}
+.guide .bridge{margin:0 0 1.2rem}
+.guide .bridge b{font-weight:500;color:var(--signal)}
+@media (max-width:900px){.guide{grid-template-columns:1fr;gap:1.2rem}}
 /* built for real people */
 .built{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;padding:2rem 0;border-bottom:1px solid var(--ink);align-items:center}
 .built video{display:block;width:100%;height:auto;border-radius:3px;background:#111}
@@ -184,6 +191,22 @@ footer{padding:1.6rem 0 3rem;display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;align
       <p>Kuwait, 2010–11. I issued classified-network access only after clearance. My AI runs in a throwaway copy and can run only its task's check.</p></details>
     <details class="xrow"><summary><span class="army">Briefed a battalion commander</span><span class="arrow">→</span><span class="ai">Talks to executives</span></summary>
       <p>Before I'd made sergeant. Then years in customer-facing work: I explain systems to the engineer and the executive alike.</p></details>
+  </div>
+</section>
+
+<section class="guide" id="concierge">
+  <div>
+    <p class="label">Portfolio concierge · Dec 2026</p>
+    <h2>The AI guide on this page. I built it.</h2>
+    <p class="lede2">It shows you around, books a real interview on my calendar, and keeps the conversation going as you move between pages.</p>
+    <p class="evidence"><a href="https://jonbold11.github.io/portfolio/#concierge">the story</a> <a href="https://jonbold11.github.io/portfolio/evidence/concierge.html">how it's built and tested</a></p>
+  </div>
+  <div>
+    <p class="bridge"><b>Try it now.</b> The guide is at the bottom right of your screen. Talk to it or type. Book a call is at the bottom left.</p>
+    <details class="more"><summary>What's behind it</summary>
+      <ol class="steps"><li>Answers only from an approved snapshot of this portfolio</li><li>Checks my calendars before it offers a time</li><li>Says "booked" only after the calendar confirms</li></ol>
+      <p class="fine">129 automated code tests · 19 behavior tests run as simulated conversations · calls end at 5 minutes · AI wrote the code; I set the requirements, the rules and the tests, and made every go-live decision · built on a reusable receptionist kit that no paying client uses yet</p>
+    </details>
   </div>
 </section>
 
