@@ -37,6 +37,8 @@ a:hover{color:var(--signal)}
 .fine{font:400 .7rem/1.5 var(--mono);color:var(--ink-3)}
 
 /* hero */
+.hero-aside{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center}
+.hero-portrait{display:block;width:clamp(5.5rem,10vw,8rem);height:auto;border-radius:4px;border:1px solid var(--rule)}
 header{padding:3.5rem 0 2.2rem;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem;align-items:end;border-bottom:1px solid var(--ink)}
 .line{font:400 .78rem/1.6 var(--mono);color:var(--ink-2);margin:0 0 1.4rem}
 .line span{color:var(--signal)}
@@ -153,9 +155,12 @@ footer{padding:1.6rem 0 3rem;display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;align
     <p class="line">jon_serrano <span>//</span> ai implementation &amp; automation <span>//</span> army veteran <span>//</span> remote <span>//</span> en · es</p>
     <h1>I build AI workflows that solve problems <em>before they cost you money</em>, and I document them so your team can run them without me.</h1>
   </div>
-  <div>
-    <p class="bridge">My AI bill ran away from me. I built the fix so yours doesn't.</p>
-    <p class="evidence"><a href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html">evaluation</a><a href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html#code">code excerpts</a><a href="https://jonbold11.github.io/portfolio/evidence/how-i-work.html">my SOPs</a></p>
+  <div class="hero-aside">
+    <img class="hero-portrait" src="media/jon-studio-portrait.jpg" alt="Studio portrait of Jonathan Serrano" width="900" height="900" decoding="async">
+    <div>
+      <p class="bridge">My AI bill ran away from me. I built the fix so yours doesn't.</p>
+      <p class="evidence"><a href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html">evaluation</a><a href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html#code">code excerpts</a><a href="https://jonbold11.github.io/portfolio/evidence/how-i-work.html">my SOPs</a></p>
+    </div>
   </div>
 </header>
 
