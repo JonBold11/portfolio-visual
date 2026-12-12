@@ -123,6 +123,10 @@ details.tbl td,details.tbl th{text-align:left;font-weight:400;padding:.25rem .4r
 .e2x .br span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:600 .74rem/1.15 var(--sans);white-space:nowrap}
 .e2x .br.ai{border-color:var(--signal)} .e2x .br.ai span{color:var(--signal)}
 .e2x .band{position:absolute;bottom:-1px;height:42px;background:repeating-linear-gradient(135deg,rgba(130,125,116,.10) 0 5px,rgba(130,125,116,.24) 5px 10px);border-left:1px dashed var(--neutral);border-right:1px dashed var(--neutral);z-index:1}
+.e2x .band.recovery{height:48px}
+.e2x .band.projects{height:22px;background:rgba(196,65,12,.16);border-left:2px solid rgba(196,65,12,.55);border-right:0;z-index:2}
+.e2x .band.projects span{top:3px;color:var(--ink)}
+.e2x .pt{position:absolute;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--signal);border:2px solid var(--paper,#f4efe6);transform:translateX(-50%);z-index:4}
 .e2x .band span{position:absolute;top:1px;left:50%;transform:translateX(-50%);font:600 .74rem var(--sans);color:var(--ink-2);white-space:nowrap}
 .e2x .legend{display:grid;gap:.5rem;font-size:.88rem;margin-top:2.6rem}
 .e2x .legend .yr{font:500 .75rem var(--mono);color:var(--ink-3)}
@@ -236,7 +240,7 @@ footer{padding:1.6rem 0 3rem;display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;align
     <p class="label">Handed over · in her words</p>
     <h2>I built her an automation, taught her AI, and she outgrew it.</h2>
     <p class="lede2">That's the goal: you end up able to run it, and build on it, without me.</p>
-    <p class="fine">Built in Make · started with TikTok, then adapted for other platforms in about a week · she used it for seven or eight months</p>
+    <p class="fine">Built in Make · started with TikTok, then adapted for other platforms in about a week · she reported using it for seven to eight months</p>
   </div>
   <figure>
     <blockquote>Jon built me a TikTok automation, and we spent about a week adapting it for other platforms. I used it for seven or eight months, and along the way <mark>he taught me how to use AI on my own.</mark> I eventually outgrew the workflow, but it helped me get started. Now I run a social media marketing agency and manage several mortgage broker accounts, and even helped UWM create their two-day, in-person AI course for loan officers.</blockquote>
@@ -244,19 +248,28 @@ footer{padding:1.6rem 0 3rem;display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;align
   </figure>
 </section>
 
+<section class="timeline" id="pixtokai">
+  <p class="label">Independent project · 2024</p>
+  <h2>PixTokAi</h2>
+  <p>I built a prototype connecting generated artwork to Printify through Firebase and REST APIs. I worked with JSON payloads for image uploads, product variants, and print placement.</p>
+  <p class="evidence"><a href="https://jonbold11.github.io/portfolio/#pixtokai">read the full-log entry</a></p>
+</section>
+
 <section class="timeline" id="path">
   <p class="label">The path</p>
   <h2>Service, recovery, and AI.</h2>
-  <div class="e2x" role="img" aria-label="Timeline: Iraq 2004 to 2005; Kuwait 2010 to 2011; recovering from service-connected injuries 2011 to 2025; building with AI daily since late 2022, during recovery; Token Tracker in 2026.">
-    <div class="ruler" id="ruler"></div>
+  <div class="e2x" role="img" aria-label="Timeline: Iraq 2004 to 2005; Kuwait 2010 to 2011; recovery from injuries sustained in military service from 2011 onward, continuing to the present; Eggheaded Steel independent projects from 2017 to present alongside that recovery; PixTokAi in 2024 and Token Tracker in 2026.">
+    <div class="ruler" id="ruler" aria-hidden="true"></div>
     <div class="legend">
       <div><span class="yr">2004–05</span> <b>Iraq</b>: civil affairs, radios and encryption</div>
       <div><span class="yr">2010–11</span> <b>Kuwait</b>: sergeant, led an eight-person section</div>
-      <div><span class="yr">2011–25</span> <b>Recovery</b> from service-connected injuries</div>
-      <div class="ai"><span class="yr">2022 →</span> <b>AI every day</b>, then Token Tracker in 2026</div>
+      <div><span class="yr">2011–now</span> <b>Recovery</b> from injuries sustained in military service</div>
+      <div><span class="yr">2017–now</span> <b>Eggheaded Steel</b>: independent projects (recovery continued)</div>
+      <div class="ai"><span class="yr">2024</span> <b>● PixTokAi</b></div>
+      <div class="ai"><span class="yr">2026</span> <b>● Token Tracker</b></div>
     </div>
   </div>
-  <p class="gapline"><span>My resume has a ten-year gap.</span> I spent it recovering from service-connected injuries and fighting my way back to work. That fight is what I bring to your problems.</p>
+  <p class="gapline"><span>After my service, I spent years recovering from injuries sustained in military service.</span> In 2017 I started my own company, Eggheaded Steel, and kept building while I recovered, first artwork, then an app wired to real APIs, then AI workflows other people could run without me. That fight is what I bring to your problems.</p>
 </section>
 
 <footer>
@@ -311,12 +324,14 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.quer
 (function(){
   const box=document.getElementById('ruler');
   function draw(){
-    const W=box.clientWidth,Y0=2003,Y1=2027.5,x=y=>(y-Y0)/(Y1-Y0)*W;let h='';
-    [2004,2010,2022,2026].forEach(y=>h+=`<div class="tick" style="left:${x(y)}px"><span>${y}</span></div>`);
+    const W=box.clientWidth,Y0=2003,Y1=2028.4,x=y=>(y-Y0)/(Y1-Y0)*W;let h='';
+    [2004,2010,2017,'now'].forEach(y=>{const v=y==='now'?2026.95:y;h+=`<div class="tick" style="left:${x(v)}px"><span>${y}</span></div>`});
     h+=`<div class="br" style="left:${x(2004)}px;width:${x(2005.4)-x(2004)}px"><span>Iraq</span></div>`;
     h+=`<div class="br" style="left:${x(2010)}px;width:${x(2011.4)-x(2010)}px"><span>Kuwait</span></div>`;
-    h+=`<div class="br ai" style="left:${x(2022.9)}px;width:${x(2026.8)-x(2022.9)}px"><span>AI</span></div>`;
-    h+=`<div class="band" style="left:${x(2011.5)}px;width:${x(2025.4)-x(2011.5)}px"><span>Recovery</span></div>`;
+    // recovery runs from 2011 to now; Eggheaded Steel sits inside it from 2017, so the band shows both at once
+    h+=`<div class="band recovery" style="left:${x(2011.5)}px;width:${x(2026.95)-x(2011.5)}px"><span style="left:auto;right:6px;transform:none">Recovery</span></div>`;
+    h+=`<div class="band projects" style="left:${x(2017.25)}px;width:${x(2026.95)-x(2017.25)}px"><span>Eggheaded Steel</span></div>`;
+    [[2024.5,'PixTokAi'],[2026.85,'Token Tracker']].forEach(([y,t])=>h+=`<div class="pt" style="left:${x(y)}px" title="${t}"></div>`);
     box.innerHTML=h;
   }
   draw(); addEventListener('resize',draw);
