@@ -1,50 +1,266 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#eaf0ff">
-<title>Jonathan Serrano | AI Implementation &amp; Onboarding</title>
-<meta name="description" content="See how Jonathan Serrano builds, tests, and hands off AI workflows.">
-<link rel="icon" href="media/jon-studio-portrait.jpg" type="image/jpeg">
-<style>
-:root{color-scheme:light;--canvas:#f4f6ff;--white:#fff;--ink:#141b34;--sub:#48516c;--blue:#2548c9;--pale:#e3eaff;--line:#bcc9f6;--green:#175e49;--mint:#d5f4e9;--red:#862940;--pink:#ffebf0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);line-height:1.5}h1,h2,h3,p,ol,figure{margin:0}a{color:#1939aa;text-underline-offset:3px}a:focus-visible{outline:3px solid #a34d08;outline-offset:4px}a:hover{text-decoration-thickness:2px}.wrap{width:min(72rem,calc(100% - 3rem));margin:auto}.skip{position:absolute;left:1rem;top:0;transform:translateY(-120%);background:#fff;padding:.6rem 1rem;z-index:2}.skip:focus{transform:none}.mast{border-bottom:1px solid var(--line)}.mast .wrap,.identity,.links{display:flex;align-items:center}.mast .wrap{min-height:5rem;justify-content:space-between;gap:.7rem}.identity{gap:.7rem}.identity img{width:3rem;height:3rem;object-fit:cover;border-radius:.55rem}.identity strong{font-size:1rem;display:block}.identity small{display:block;color:var(--sub);font-size:.84rem}.action,.minor{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px}.action{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:.35rem;padding:.53rem .85rem;font-size:.92rem;font-weight:720;white-space:nowrap;text-decoration:none}.action:hover{background:#1835a5;text-decoration:underline}.minor{font-size:.9rem;font-weight:700}.intro{padding:clamp(1.2rem,4vw,2.8rem) 0 1.05rem;display:flex;align-items:end;justify-content:space-between;gap:1rem}.intro h1{line-height:1.02;letter-spacing:-.06em;font-size:clamp(2.1rem,5.5vw,4.55rem);font-weight:790;max-width:16ch;text-wrap:balance}.intro p{font-size:.95rem;color:var(--sub);font-weight:650;max-width:15rem;padding-bottom:.15rem}.label{color:#233fa4;font-size:.82rem;font-weight:760;letter-spacing:.08em;text-transform:uppercase}
-.hero{background:var(--white);border:1px solid var(--line);border-radius:1.1rem;overflow:hidden}.hero .inside{padding:clamp(1rem,3.6vw,2.5rem);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr);gap:clamp(1rem,3vw,2rem);align-items:center}.hero h2{font-size:clamp(1.25rem,3vw,2.05rem);letter-spacing:-.045em;line-height:1.1;margin:.38rem 0 .95rem}.flow{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(.55rem,2.6vw,1.9rem)}.flow li{position:relative;min-width:0}.flow li+li::before{content:"→";position:absolute;left:calc(clamp(.55rem,2.6vw,1.9rem)*-.85);top:1.3rem;color:var(--blue);font-weight:800;font-size:1rem}.node{min-height:5rem;display:grid;place-items:center;background:var(--pale);border:1px solid #d2dcff;border-radius:.6rem}.node svg{display:block;width:3.35rem;height:3.15rem;stroke:#2b49b2;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.flow b{display:block;font-size:.92rem;line-height:1.2;margin-top:.42rem}.flow small{display:block;color:var(--sub);font-size:.8rem;line-height:1.25;margin-top:.18rem}.proof{background:#1d3bb1;color:#fff;border-radius:.7rem;padding:clamp(.9rem,2.6vw,1.45rem)}.proof strong{display:block;font-size:clamp(2.1rem,5.4vw,4.4rem);line-height:.95;letter-spacing:-.07em}.proof p{font-size:.9rem;font-weight:650;margin-top:.45rem;color:#e2eaff}.hero .seam{border-top:1px solid #e0e7fd;padding:0 clamp(1rem,3.6vw,2.5rem);display:flex;align-items:center;justify-content:space-between;gap:.35rem 1rem;flex-wrap:wrap}.seam span{font-size:.82rem;color:var(--sub)}
-.projects{padding:clamp(1.6rem,4vw,3rem) 0}.projects>h2{font-size:clamp(1.55rem,3.2vw,2.65rem);line-height:1.08;letter-spacing:-.045em;margin-bottom:.85rem}.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.tile{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:clamp(.9rem,2.6vw,1.45rem);border:1px solid var(--line);border-radius:.8rem;background:var(--white)}.tile h3{letter-spacing:-.025em;font-size:1.2rem;line-height:1.2;margin:.25rem 0 .7rem}.tile p{font-size:.92rem;color:var(--sub)}.tile .minor{align-self:flex-start;margin-top:auto}.art{min-height:5.1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.87rem;font-weight:690;margin-bottom:.55rem}.chip{display:inline-flex;padding:.45rem .55rem;border-radius:.35rem;background:var(--pale);color:var(--ink);line-height:1.18}.bad{background:var(--pink);color:var(--red)}.good{background:var(--mint);color:var(--green)}.big{font-size:clamp(1.7rem,4.5vw,2.5rem);letter-spacing:-.06em;color:var(--blue);line-height:1;font-weight:830}.arrow{color:var(--blue);font-weight:820}.about{border-top:1px solid var(--line);padding:1.55rem 0}.about h2{font-size:1.25rem;letter-spacing:-.025em}.about p{color:var(--sub);max-width:63ch;margin:.35rem 0}.footer{background:var(--ink);color:#fff;padding:1.5rem 0}.footer h2{font-size:1.5rem;letter-spacing:-.04em}.footer a:not(.action){color:#e6edff}.footer a:focus-visible{outline-color:#ffd991}.links{column-gap:1rem;row-gap:.15rem;flex-wrap:wrap;margin-top:.55rem}
-@media(max-width:760px){.intro{display:block}.intro p{max-width:none;margin-top:.4rem}.hero .inside{grid-template-columns:1fr}.proof{display:flex;align-items:center;gap:.65rem}.proof p{margin:0}.flow li+li::before{left:-.65rem}.board{grid-template-columns:1fr}}
-@media(max-width:450px){.wrap{width:calc(100% - 1.5rem)}.mast .wrap{min-height:4.15rem}.identity img{width:2.28rem;height:2.28rem}.identity{gap:.45rem}.identity strong{font-size:.89rem}.identity small{font-size:.73rem}.action{padding:.46rem .56rem;font-size:.82rem}.hero h2{margin-bottom:.62rem}.node{min-height:3.6rem}.node svg{width:2.7rem;height:2.45rem}.flow b{font-size:.82rem}.flow small{font-size:.74rem}.flow li+li::before{font-size:.82rem}.hero .inside{gap:.75rem}.seam span{display:none}}
-</style>
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#111411"><title>Jonathan Serrano | AI implementation &amp; onboarding</title><meta name="description" content="Workflows people can run without me. Selected work in AI implementation, testing, and onboarding."><style>
+:root{color-scheme:dark;--bg:#111411;--panel:#1b211c;--ink:#f4efe3;--muted:#b9c4b8;--line:#414b42;--mint:#b2f6da;--forest:#5b9b60;--red:#ff515e;--black:#141a15;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}p,h1,h2,figure,blockquote{margin:0}a{color:var(--mint);text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:4px}[hidden]{display:none!important}.shell{width:min(72rem,calc(100% - 3rem));margin-inline:auto}.skip{position:absolute;left:1rem;top:0;transform:translateY(-130%);background:var(--mint);color:var(--black);padding:.6rem 1rem;z-index:3}.skip:focus{transform:none}
+.mast{min-height:5.1rem;display:flex;justify-content:space-between;align-items:center;gap:.7rem;border-bottom:1px solid var(--line)}.id{display:flex;align-items:center;gap:.72rem}.id img{width:2.85rem;height:2.85rem;object-fit:cover;border-radius:50%;display:block}.id strong,.id small{display:block}.id strong{font-weight:730}.id small{font-size:.86rem;color:var(--muted)}.button,.case,button{min-height:44px;display:inline-flex;align-items:center}.button,button{border:1px solid #778c7f;color:var(--ink);background:transparent;border-radius:99px;padding:.45rem .86rem;font:700 .86rem system-ui;white-space:nowrap;text-decoration:none;cursor:pointer}.button:hover,button:hover{background:#2b3930}
+.feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(1.6rem,5vw,4rem);padding-block:clamp(2rem,5vw,4rem)}.slug,.kicker,.tiny{font-size:.79rem;line-height:1.3;font-weight:740;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.slug{color:var(--mint)}h1{font:500 clamp(3.25rem,6.9vw,6.25rem)/.93 Georgia,serif;letter-spacing:-.065em;margin:.65rem 0 1rem}h1 em{font-weight:400;color:var(--mint);white-space:nowrap}.intro{color:var(--muted);max-width:30ch;font-size:1.06rem}.intro strong{color:var(--ink)}.case{font-size:.93rem;font-weight:725;margin-top:.44rem}
+.film{min-width:0;border:1px solid var(--line);background:#141a15;border-radius:.65rem;overflow:hidden}.frame{min-height:17.2rem;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 52%,#283c2f 0,transparent 70%),#161d18}.frame:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 29px,#d3fce509 29px 30px),repeating-linear-gradient(0deg,transparent 0 29px,#d3fce509 29px 30px);z-index:-1}.film figcaption{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.4rem .72rem;color:var(--muted);min-height:3.5rem;font-size:.82rem}.film button{font-size:.8rem}.poster,.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1rem,4vw,2.25rem)}.poster blockquote{font:500 clamp(1.8rem,4vw,3.15rem)/1.1 Georgia,serif;letter-spacing:-.045em;max-width:16ch;margin:.7rem 0;color:var(--ink)}.credit{font-size:.86rem;color:var(--muted)}.scene{opacity:0;visibility:hidden}.playing .scene{transition:opacity .2s ease,transform .35s ease}.playing .poster{visibility:hidden}.playing .scene.on{opacity:1;visibility:visible}.scene .kicker{margin-bottom:.7rem}.paper{background:var(--ink);color:#253329;box-shadow:0 .45rem 2rem #0007;border:1px solid #eae2ce;padding:.6rem;border-radius:.18rem;min-width:0}.paper span{font-size:.65rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em}.paper b{display:block;font-size:.91rem;line-height:1.08;margin:.24rem 0}.paper i{display:block;width:82%;height:.15rem;background:#adad9c;margin:.33rem 0}.paper i:last-child{width:53%}.single{width:46%;max-width:12rem;transform:rotate(-5deg);margin-left:10%}.single b{font:700 1.3rem/1.05 Georgia,serif}.fan{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.4rem .2rem}.fan .paper:nth-child(1){transform:rotate(-7deg)}.fan .paper:nth-child(3){transform:rotate(7deg)}.on .fan{animation:fan .42s ease-out both}@keyframes fan{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:none}}.cursor{display:inline-block;border-radius:0 .3rem .3rem .3rem;background:var(--mint);color:var(--black);font-size:.72rem;font-weight:800;padding:.18rem .4rem;position:absolute}.cursor.old{right:10%;bottom:10%;background:var(--ink)}.on .cursor.old{animation:leave .65s .65s ease-in forwards}@keyframes leave{to{transform:translate(4rem,1.5rem);opacity:0}}.canvas{position:relative;width:100%;min-height:7rem;border:1px solid #8caf99;border-radius:.35rem;padding:.75rem;color:var(--mint);display:flex;align-items:center;gap:.65rem}.canvas .tiny{position:absolute;left:.72rem;top:.6rem;font-size:.67rem}.node{padding:.3rem .6rem;border:1px solid #779886;border-radius:.25rem}.creator{right:7%;bottom:12%}
+.support{border-top:1px solid var(--line)}.story{padding-block:clamp(1.5rem,4vw,2.65rem);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(1rem,5vw,4rem)}.story h2{font:500 clamp(1.85rem,4vw,3.15rem)/1.04 Georgia,serif;letter-spacing:-.048em;margin:.4rem 0 .58rem}.story-text>p:not(.slug),.footer p{color:var(--muted)}.address{padding:clamp(.9rem,3vw,1.55rem);display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:.6rem;min-height:10.3rem}.address-input strong{font-size:1.45rem}.stamp{border:2px solid var(--red);color:var(--red);border-radius:.25rem;padding:.22rem .5rem;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;font-weight:800;text-decoration:line-through;transform:rotate(-6deg)}.address .correction{grid-column:1/-1;border-left:2px solid var(--mint);padding-left:.62rem}.correction b{display:block;color:var(--mint)}.playing .address .correction{visibility:hidden}.playing .address .stamp{visibility:hidden}.playing[data-step="1"] .stamp,.playing[data-step="2"] .stamp{visibility:visible}.playing[data-step="1"] .stamp{text-decoration:none}.playing[data-step="2"] .correction{visibility:visible}.proof{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:.55rem;background:var(--panel)}.proof>div{padding:1rem;display:flex;flex-direction:column;justify-content:center}.proof>div+div{border-left:1px solid var(--line)}.proof strong{font:500 clamp(2rem,4vw,3.5rem)/1 Georgia,serif;color:var(--mint);letter-spacing:-.055em}.proof b{color:var(--red)}.proof span{font-size:.83rem;color:var(--muted);margin-top:.25rem}.print{border:1px solid var(--line);border-radius:.55rem;background:var(--panel);padding:.45rem}.print svg{display:block;width:100%;height:auto;max-height:10.8rem}.print figcaption{text-align:center;color:var(--muted);font-size:.84rem;padding:0 .45rem .4rem}.footer{display:flex;justify-content:space-between;gap:1rem;padding-block:1.6rem;flex-wrap:wrap}.footer p{font-size:.86rem;max-width:37rem}.footer nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.footer nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}
+@media(max-width:750px){.shell{width:calc(100% - 1.5rem)}.feature,.story{grid-template-columns:1fr}.feature{padding-top:1.45rem;gap:.8rem}h1{max-width:12ch;font-size:clamp(3rem,11vw,5rem);margin:.52rem 0 .65rem}.intro{max-width:40ch;font-size:1rem}.frame{min-height:13.1rem}.frame.address{min-height:9rem}.mast{min-height:4.05rem}.mast .id img{width:2.4rem;height:2.4rem}.id small{font-size:.72rem}.mast .button{font-size:.78rem;padding-inline:.65rem}.film figcaption{font-size:.76rem}.story{gap:.7rem}.poster blockquote{font-size:clamp(1.7rem,7vw,2.5rem)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Motion is progressive enhancement; the stills carry the same story. */
+.s0.on .single{animation:draft-arrives .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes draft-arrives{from{opacity:0;transform:translateX(-16%) rotate(-9deg)}to{opacity:1;transform:rotate(-5deg)}}
+.on .fan{animation:none}
+.on .fan .paper{animation:version-arrives .65s both}
+.on .fan .paper:nth-child(2){animation-delay:.22s}
+.on .fan .paper:nth-child(3){animation-delay:.44s}
+@keyframes version-arrives{from{opacity:0;translate:0 1.3rem;scale:.86}to{opacity:1;translate:0;scale:1}}
+.on .cursor.old{animation-delay:1.65s}
+.s2.on .creator{animation:creator-arrives 1.1s both}
+.s2.on .node{animation:version-arrives .65s 1s both}
+@keyframes creator-arrives{from{translate:2.2rem 1rem;opacity:0}to{translate:0;opacity:1}}
+.quote-beat blockquote{font:500 clamp(1.7rem,4vw,3.15rem)/1.1 Georgia,serif;letter-spacing:-.045em;max-width:16ch;margin:.7rem 0;color:var(--ink)}
+.quote-beat.on blockquote{animation:version-arrives .55s both}
+.address .typed{display:inline-block;font-family:ui-monospace,monospace;overflow:hidden;vertical-align:bottom}
+.address .stamp{position:relative;text-decoration:none;isolation:isolate;white-space:nowrap}
+.address .stamp::after{content:"";position:absolute;top:50%;left:7%;right:7%;height:2px;background:currentColor;transform-origin:left}
+.address-status{grid-column:1/-1;color:var(--red);font-weight:750;font-size:.84rem}
+.playing .address .stamp,.playing .address .correction,.playing .address-status{opacity:0;visibility:hidden}
+.playing[data-step="0"] .typed{animation:type-queens 1.05s .23s steps(6,end) both}
+@keyframes type-queens{from{width:0}to{width:6ch}}
+.playing[data-step="1"] .address .stamp,.playing[data-step="2"] .address .stamp,.playing[data-step="3"] .address .stamp{opacity:1;visibility:visible;text-decoration:none}
+.playing[data-step="1"] .stamp{animation:stamp-hit .45s cubic-bezier(.18,.7,.34,1.25) both}
+@keyframes stamp-hit{from{opacity:0;scale:1.42}to{opacity:1;scale:1}}
+.playing[data-step="1"] .stamp::after{transform:scaleX(0)}
+.playing[data-step="2"] .stamp::after{animation:cross-out .45s ease-out both}
+@keyframes cross-out{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.playing[data-step="2"] .address-status,.playing[data-step="3"] .address-status{opacity:1;visibility:visible}
+.playing[data-step="2"] .address-status{animation:version-arrives .45s .15s both}
+.playing[data-step="3"] .address .correction{opacity:1;visibility:visible;animation:version-arrives .55s both}
+.caller-reply{grid-column:1/-1;justify-self:end;border:1px solid #719785;background:#21372a;border-radius:.55rem .55rem 0 .55rem;padding:.45rem .65rem;max-width:100%}
+.caller-reply b{display:block;color:var(--ink);font-size:.93rem}
+.playing .caller-reply{visibility:hidden;opacity:0}
+.playing[data-step="4"] .caller-reply{visibility:visible;opacity:1;animation:version-arrives .6s both}
+.playing[data-step="4"] .address .stamp,.playing[data-step="4"] .address-status,.playing[data-step="4"] .address .correction{visibility:visible;opacity:1}
+.frame.address{min-height:15rem}
+.token-graph{margin:0;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);padding:.95rem}
+.token-graph figcaption strong{display:block;font:500 clamp(1.65rem,3.2vw,2.45rem)/1.1 Georgia,serif;color:var(--mint)}
+.token-graph figcaption span,.token-graph p{font-size:.84rem;color:var(--muted)}
+.token-graph p{margin:0}
+.token-graph svg{width:100%;height:auto;display:block;margin:.55rem 0 .3rem}
+.token-graph svg text{fill:var(--ink);font:12px system-ui;text-anchor:middle}
+.graph-grid{stroke:#788879;stroke-opacity:.55;stroke-dasharray:3 5}
+.graph-line{stroke:var(--mint);stroke-width:2.5;fill:none}
+.token-graph svg circle{fill:var(--mint);stroke:var(--black);stroke-width:2}
+.print-film{min-height:14rem}
+.art-def{position:absolute}
+.bubble{display:block;padding:.3rem .55rem;margin:.17rem 0;border:1px solid #638677;border-radius:0 .45rem .45rem .45rem;background:#22372b;color:var(--ink);font-size:.88rem}
+.bubble b{color:var(--mint);margin-right:.42rem}
+.chat-scene.on .bubble{animation:version-arrives .5s both}
+.chat-scene.on .bubble:nth-of-type(2){animation-delay:.6s}
+.chat-scene.on .bubble:nth-of-type(3){animation-delay:1.2s}
+.merge{width:100%;height:7.5rem;display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:.25rem}
+.merge span{grid-column:1;justify-self:start;border:1px solid #6b8d7f;padding:.22rem .45rem;border-radius:1rem;font-size:.8rem}
+.merge svg{grid-column:2;grid-row:1/4;justify-self:center;width:6.5rem;max-width:100%;filter:drop-shadow(0 0 .7rem #aafbcd59)}
+.merge-scene.on .merge span{animation:merge-idea .95s .45s both}
+.merge-scene.on .merge span:nth-child(2){animation-delay:.65s}
+.merge-scene.on .merge span:nth-child(3){animation-delay:.85s}
+.merge-scene.on .merge svg{animation:version-arrives .8s 1.35s both}
+@keyframes merge-idea{0%,30%{opacity:1;transform:none}to{opacity:0;transform:translateX(clamp(2rem,9vw,6rem)) scale(.45)}}
+.print-placement svg{width:100%;height:8rem}
+.shirt{fill:#1b3026;stroke:#a2beaa;stroke-width:1.5}
+.placement-box{fill:none;stroke:var(--mint);stroke-dasharray:3 4}
+.print-placement.on .artwork-drop{animation:place-artwork .85s .6s both}
+@keyframes place-artwork{from{opacity:0;transform:translate(45px,-12px)}to{opacity:1;transform:none}}
+.print-steps{display:flex;justify-content:space-between;align-items:center;gap:.4rem;width:100%;padding-top:1rem}
+.print-steps div{text-align:center;min-width:0}
+.print-steps b,.print-steps span{display:block}
+.print-steps b{font-size:.9rem}.print-steps span{font-size:.76rem;color:var(--muted)}
+.print-steps i{font-style:normal;color:var(--mint)}
+.print-steps svg{width:2.35rem;height:2.35rem;display:block;margin:.3rem auto 0}
+.token-story .graph-line{stroke:#98b6a5;stroke-width:2.4}
+.token-story .quality-turn{fill:none;stroke:var(--mint);stroke-width:3}
+.token-story svg .graph-reject{fill:var(--red)}
+.token-story svg .graph-risk{fill:var(--red);font-weight:700}
+.token-story svg .graph-result{fill:var(--mint);font-weight:800}
+.token-story p b{color:var(--ink)}
+.try-on-group{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.try-on-group div{display:flex;min-width:0;flex-direction:column;align-items:center;gap:.08rem}
+.try-on-group svg{width:min(100%,4.5rem);height:auto;display:block}
+.try-on-group b{font-size:.8rem;color:var(--ink)}
+.avatar-1{color:#e89ac3}.avatar-2{color:#ffda94}.avatar-3{color:#a8d8fa}
+.try-on-note{margin-top:.35rem;color:var(--muted);font-size:.8rem}
+.try-on.on .try-on-group div{animation:version-arrives .55s both}
+.try-on.on .try-on-group div:nth-child(2){animation-delay:.23s}
+.try-on.on .try-on-group div:nth-child(3){animation-delay:.46s}
+.token-story .graph-target{fill:none;stroke:#ebcf96;stroke-width:1.25;stroke-dasharray:2 4}
+.token-story svg .target-label{fill:#ebcf96;text-anchor:start;font-weight:700}
+.token-lower{display:grid;gap:.5rem}
+.token-lower button{justify-self:start;font-size:.84rem}
+.token-story .token-caption{display:none}
+.token-story.playing .decision{display:none}
+.token-story.playing[data-step="0"] .tc0,.token-story.playing[data-step="1"] .tc1,.token-story.playing[data-step="2"] .tc2,.token-story.playing[data-step="3"] .tc3{display:block;animation:token-fade .4s both}
+.token-copy{min-height:2.7em}
+.token-story.playing[data-step="0"] :is(.beat-1,.beat-2,.beat-3),.token-story.playing[data-step="1"] :is(.beat-2,.beat-3),.token-story.playing[data-step="2"] .beat-3{opacity:0}
+.token-story.playing[data-step="1"] .beat-1 .token-segment,.token-story.playing[data-step="2"] .beat-2 .token-segment,.token-story.playing[data-step="3"] .beat-3 .token-segment{animation:token-draw .65s ease-out both}
+.token-story.playing[data-step="0"] .beat-0,.token-story.playing[data-step="1"] .beat-1 :is(circle,text),.token-story.playing[data-step="2"] .beat-2 :is(circle,text),.token-story.playing[data-step="3"] .beat-3 :is(circle,text){animation:token-fade .38s .28s both}
+@keyframes token-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes token-fade{from{opacity:0}to{opacity:1}}
+/* Hold the chart's layout while its captions change, so visibility stays stable. */
+.token-copy{position:relative}
+.token-story.playing .decision{display:block;visibility:hidden}
+.token-story.playing .token-caption{position:absolute;inset:0}
+.token-lower{grid-template-rows:auto minmax(2.75rem,auto)}
+
+/* Forest identifies the case studies; mint remains for links and interaction. */
+.feature .slug,.story-text .slug,#headline em{color:var(--forest)}
+.address .stamp,.address .address-status{background:#161d18}
+.address .address-status{justify-self:start;padding:.1rem .28rem;border-radius:.18rem}
+
+</style></head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-<header class="mast"><div class="wrap">
-<div class="identity"><img src="media/jon-studio-portrait.jpg" width="800" height="800" alt=""><div><strong>Jonathan Serrano</strong><small>Queens, NY · Fully remote</small></div></div>
-<a class="action" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3">Book a call</a>
-</div></header>
-<main class="wrap" id="main">
-<section class="intro" aria-labelledby="headline"><h1 id="headline">AI implementation &amp; onboarding</h1><p>I build, test, and hand off workflows.</p></section>
-<section class="hero" id="handoff" aria-labelledby="make-heading">
-<div class="inside"><div><p class="label">Built and handed off in Make</p><h2 id="make-heading">One post in. A workflow she could run.</h2>
-<ol class="flow" aria-label="Simplified publishing workflow">
-<li><div class="node"><svg viewBox="0 0 60 52" aria-hidden="true"><path d="M18 7h18l7 7v30H18z"/><path d="M35 7v9h8M24 24h13m-13 6h13m-13 6h8"/></svg></div><b>One post</b><small>Starts with TikTok</small></li>
-<li><div class="node"><svg viewBox="0 0 60 52" aria-hidden="true"><rect x="4" y="19" width="15" height="14" rx="3"/><path d="M19 26h11m0-15v30m0-30h10m-10 15h10m-10 15h10"/><rect x="40" y="6" width="15" height="10" rx="2"/><rect x="40" y="21" width="15" height="10" rx="2"/><rect x="40" y="36" width="15" height="10" rx="2"/></svg></div><b>Make workflow</b><small>Adapts for other platforms</small></li>
-<li><div class="node"><svg viewBox="0 0 60 52" aria-hidden="true"><circle cx="24" cy="15" r="7"/><path d="M10 43v-5a14 14 0 0 1 22-12m7 3 5 5 9-10"/><circle cx="45" cy="30" r="12"/></svg></div><b>User takes over</b><small>I trained her to run it</small></li>
-</ol></div>
-<div class="proof"><strong>7–8 months</strong><p>of use, reported by the person I trained</p></div>
-</div>
-<div class="seam"><a class="minor" href="https://jonbold11.github.io/portfolio/#delivered">Read the Make handoff</a><span>Simplified workflow diagram</span></div>
+<a class="skip" href="#main">Skip to work</a>
+<header class="shell mast"><div class="id"><img src="media/jon-studio-portrait.jpg" alt="" width="800" height="800"><div><strong>Jonathan Serrano</strong><small>AI implementation &amp; onboarding</small></div></div><a class="button outline" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3">Book a call</a></header>
+<main class="shell" id="main">
+<section class="feature" id="handoff" aria-labelledby="headline">
+<div class="lead"><p class="slug">The Make handoff</p><h1 id="headline">She ran it for months <em>without me.</em></h1><p class="intro">I built the publishing workflow. I taught her to run it. She reported using it for <strong>7–8 months.</strong></p><a class="case" href="https://jonbold11.github.io/portfolio/#delivered">Read the Make case study</a></div>
+<figure class="film" data-film="handoff" aria-labelledby="make-caption"><div class="frame">
+<div class="scene s0" aria-hidden="true"><div class="kicker">One draft</div><div class="paper single"><span>Draft post</span><b>New work.<br>Same story.</b><i></i><i></i><i></i></div></div>
+<div class="scene s1" aria-hidden="true"><div class="kicker">Make adapts the post</div><div class="fan"><div class="paper"><span>Version</span><b>Short cut</b><i></i><i></i></div><div class="paper"><span>Version</span><b>Caption</b><i></i><i></i></div><div class="paper"><span>Version</span><b>Long cut</b><i></i><i></i></div></div><div class="cursor old">Jon</div></div>
+<div class="scene s2" aria-hidden="true"><div class="kicker">She runs it herself</div><div class="canvas"><div class="tiny">Creator’s canvas</div><span>＋</span><span class="node">New idea</span><div class="cursor creator">Creator</div></div></div>
+<div class="scene s3 quote-beat" aria-hidden="true"><div class="kicker">After the handoff</div><blockquote>“He taught me how to use AI on my own.”</blockquote><span class="credit">P. Pointer, workflow user</span></div><div class="poster"><div class="kicker">After the handoff</div><blockquote>“He taught me how to use AI on my own.”</blockquote><span class="credit">P. Pointer, workflow user</span></div>
+</div><figcaption id="make-caption"><span>Illustrated reenactment <span aria-hidden="true">·</span> Silent</span><button type="button" data-play hidden>Play handoff</button></figcaption></figure>
 </section>
-<section class="projects" id="work" aria-labelledby="work-title">
-<h2 id="work-title">See how I work</h2>
-<div class="board">
-<article class="tile" id="receptionist"><p class="label">Voice prototype · Address intake</p><h3>“Queens” was accepted as an address.</h3><figure class="art" aria-label="The prototype accepted Queens as complete. I specified a follow-up for street details."><span class="chip">“Queens”</span><span class="arrow" aria-hidden="true">→</span><span class="chip bad">Marked complete</span><span class="arrow" aria-hidden="true">→</span><span class="chip good">Ask for street details</span></figure><p>I caught the gap and specified the follow-up.</p></article>
-<article class="tile" id="token-tracker"><p class="label">Token Tracker · Small evaluation</p><h3>I changed the default.</h3><figure class="art" aria-label="One setup used about 40 percent fewer tokens. A leaner setup produced thinner tests."><span class="big">~40%</span><span>fewer tokens</span><span class="chip bad">Leaner setup: thinner tests</span></figure><a class="minor" href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html">See the evaluation</a></article>
-<article class="tile" id="pixtokai"><p class="label">PixTokAi · 2024 prototype</p><h3>Two API calls, one handoff.</h3><figure class="art" aria-label="Upload artwork, receive its image ID, then send product variants and print placement to Printify."><span class="chip">Upload artwork</span><span class="arrow" aria-hidden="true">→</span><span class="chip">Image ID</span><span class="arrow" aria-hidden="true">→</span><span class="chip good">Variants + placement</span></figure><a class="minor" href="https://jonbold11.github.io/portfolio/#pixtokai">See the REST and JSON flow</a></article>
-<article class="tile" id="concierge"><p class="label">ElevenLabs · Portfolio concierge</p><h3>A live example you can try</h3><figure class="art" aria-label="Ask about the work or book a call through the portfolio voice agent."><span class="chip">Ask about my work</span><span class="chip good">Book a call</span></figure><a class="minor" href="https://jonbold11.github.io/portfolio/#concierge">Explore the voice guide</a></article>
-</div>
-</section>
-<section class="about" id="path"><h2>Background</h2><p>U.S. Army Reserve veteran. Led an eight-person S6 communications section in Kuwait. Founder, Independent Projects at Eggheaded Steel, Inc. since 2017.</p><a class="minor" href="https://jonbold11.github.io/portfolio/#service">Read my career story</a></section>
-</main>
-<footer class="footer" id="contact"><div class="wrap"><h2>Let’s talk about your workflows.</h2><div class="links"><a class="action" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3">Book a call with Jon</a><a class="minor" href="mailto:jserrano1130@gmail.com">Email</a><a class="minor" href="https://www.linkedin.com/in/jonathan-serrano-ai/">LinkedIn</a><a class="minor" href="https://jonbold11.github.io/portfolio/">Full project log</a></div></div></footer>
+<section class="support" aria-label="More selected work">
+<article class="story" id="receptionist"><div class="story-text"><p class="slug">Voice receptionist prototype</p><h2>“Queens” isn’t a street address.</h2><p>The agent accepted it as complete. I specified the follow-up.</p></div>
+<figure class="film small" data-film="address" aria-labelledby="address-caption"><div class="frame address">
+<div class="address-input"><div class="tiny">Caller’s answer</div><strong><span class="typed">Queens</span></strong></div>
+<div class="stamp" aria-hidden="true">Marked complete</div><div class="address-status" aria-hidden="true">Street address missing</div>
+<div class="correction"><span class="tiny">Follow-up I specified</span><b>“What’s the street address?”</b></div><div class="caller-reply"><span class="tiny">Caller · fictional example</span><b>“123 Example Lane, Queens, New York.”</b></div>
+</div><figcaption id="address-caption"><span>Prototype test · illustrative follow-up</span><button type="button" data-play hidden>Play address check</button></figcaption></figure></article>
+<article class="story" id="token-tracker"><div class="story-text"><p class="slug">Token Tracker · Small evaluation</p><h2>I didn’t keep the leanest setup.</h2><p>It produced thinner tests. I changed the default.</p><a class="case" href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html">See the evaluation</a></div><figure class="token-graph token-story" data-film="token">
+<figcaption><strong>The lowest-token setup lost.</strong><span>Token reduction vs. baseline · four configurations</span></figcaption>
+<svg viewBox="0 0 360 148" role="img" aria-labelledby="graph-title"><title id="graph-title">The first two configurations missed the 50% token reduction target. The lean build crossed it but had thinner tests. After adding coverage rules, Jon chose a default that used about 40% fewer tokens than baseline.</title>
+<path class="graph-grid" d="M15 59H345 M15 85H345 M15 111H345"/>
+<path class="graph-target" d="M15 36H345"/><text class="target-label" x="15" y="28">50% target</text>
+<g class="token-beat beat-0"><circle cx="37" cy="103" r="4"/><text x="37" y="134">First pass</text></g>
+<g class="token-beat beat-1"><path pathLength="1" class="graph-line token-segment" d="M37 103L127 78"/><circle cx="127" cy="78" r="4"/><text x="127" y="134">Better context</text></g>
+<g class="token-beat beat-2"><path pathLength="1" class="graph-line token-segment" d="M127 78L220 34"/><circle class="graph-reject" cx="220" cy="34" r="6"/><text class="graph-risk" x="220" y="19">Thinner tests</text><text x="220" y="134">Lean build</text></g>
+<g class="token-beat beat-3"><path pathLength="1" class="quality-turn token-segment" d="M220 34L319 51"/><circle cx="319" cy="51" r="6"/><text class="graph-result" x="319" y="73">~40%</text><text x="315" y="134">New default</text></g>
+</svg>
+<div class="token-lower"><div class="token-copy"><p class="decision"><b>The call:</b> I added coverage rules and made that setup the default. It used about 40% fewer tokens than baseline.</p>
+<p class="token-caption tc0" aria-hidden="true"><b>First pass:</b> Missed the target.</p>
+<p class="token-caption tc1" aria-hidden="true"><b>Better context:</b> Closer, but still short.</p>
+<p class="token-caption tc2" aria-hidden="true"><b>Lean build:</b> Hit the target. Blind review found thinner tests.</p>
+<p class="token-caption tc3" aria-hidden="true"><b>New default:</b> Added coverage rules. Kept about 40% fewer tokens.</p></div>
+<button type="button" data-play hidden>Play the decision</button></div>
+</figure></article>
+<article class="story" id="pixtokai"><div class="story-text"><p class="slug">PixTokAi · 2024 prototype</p><h2>From artwork to print placement.</h2><p>Two Printify API requests through Firebase.</p><a class="case" href="https://jonbold11.github.io/portfolio/#pixtokai">See the REST and JSON flow</a></div><figure class="film small" data-film="print" aria-labelledby="print-caption"><div class="frame print-film">
+<svg class="art-def" aria-hidden="true" width="0" height="0"><defs><symbol id="moon-kite" viewBox="0 0 84 84"><rect width="84" height="84" rx="6" fill="#12132b"/><path d="M49 11a22 22 0 1 0 19 33A23 23 0 0 1 49 11Z" fill="#ffda94"/><path d="m39 25 22 21-22 22-20-22Z" fill="#21204e" stroke="#ece1ff" stroke-width="2.2"/><path d="m39 25 22 21H39Z" fill="#e89ac3"/><path d="M39 46h22L39 68Z" fill="#8258c8"/><path d="M19 46h20v22Z" fill="#6adac7"/><path d="M39 68q15 3 6 13" stroke="#e89ac3" stroke-width="2" fill="none"/><circle cx="16" cy="19" r="2" fill="#6adac7"/><circle cx="70" cy="60" r="2" fill="#ffda94"/></symbol></defs></svg>
+<div class="scene s0 chat-scene" aria-hidden="true"><div class="kicker">Group chat · sample brief</div><span class="bubble"><b>Maya</b> A kite at midnight.</span><span class="bubble"><b>Sam</b> Give it a crescent moon.</span><span class="bubble"><b>Lee</b> Mint and plum, on a dark tee.</span></div>
+<div class="scene s1 merge-scene" aria-hidden="true"><div class="kicker">Three ideas become one design</div><div class="merge"><span>Midnight kite</span><span>Crescent moon</span><span>Mint + plum</span><svg viewBox="0 0 84 84"><use href="#moon-kite"/></svg></div></div>
+<div class="scene s2 print-placement" aria-hidden="true"><div class="kicker">Place the artwork · Printify prototype</div><svg viewBox="0 0 250 132"><path class="shirt" d="M78 22l26-12c4 16 34 16 38 0l26 12 41 31-22 26-20-13v59H81V66L61 79 39 53Z"/><rect class="placement-box" x="100" y="44" width="46" height="46" rx="3"/><g class="artwork-drop"><use href="#moon-kite" x="103" y="47" width="40" height="40"/></g></svg></div>
+<div class="scene s3 try-on" aria-hidden="true"><div class="kicker">Back to the group chat · design preview</div><div class="try-on-group"><div class="avatar-1"><svg viewBox="0 0 68 84" aria-hidden="true"><circle cx="34" cy="19" r="12" fill="currentColor"/><path d="M23 33 12 38 2 55l12 8 5-6v23h30V57l5 6 12-8-10-17-11-5c-3 5-6 7-11 7s-8-2-11-7Z" fill="#20372f" stroke="#99c0ac" stroke-width="1.2"/><use href="#moon-kite" x="24" y="48" height="20" width="20"/></svg><b>Maya</b></div><div class="avatar-2"><svg viewBox="0 0 68 84" aria-hidden="true"><circle cx="34" cy="19" r="12" fill="currentColor"/><path d="M23 33 12 38 2 55l12 8 5-6v23h30V57l5 6 12-8-10-17-11-5c-3 5-6 7-11 7s-8-2-11-7Z" fill="#20372f" stroke="#99c0ac" stroke-width="1.2"/><use href="#moon-kite" x="24" y="48" height="20" width="20"/></svg><b>Sam</b></div><div class="avatar-3"><svg viewBox="0 0 68 84" aria-hidden="true"><circle cx="34" cy="19" r="12" fill="currentColor"/><path d="M23 33 12 38 2 55l12 8 5-6v23h30V57l5 6 12-8-10-17-11-5c-3 5-6 7-11 7s-8-2-11-7Z" fill="#20372f" stroke="#99c0ac" stroke-width="1.2"/><use href="#moon-kite" x="24" y="48" height="20" width="20"/></svg><b>Lee</b></div></div><span class="try-on-note">Three contributors. One shared design. Mockups only.</span></div><div class="poster print-poster"><div class="kicker">From chat to shirt</div><div class="print-steps"><div><b>Group chat</b><span>Three ideas</span></div><i aria-hidden="true">›</i><div><b>Artwork</b><svg aria-hidden="true" viewBox="0 0 84 84"><use href="#moon-kite"/></svg></div><i aria-hidden="true">›</i><div><b>Placement</b><span>Shared preview</span></div></div></div>
+</div><figcaption id="print-caption"><span>Illustrated concept · prototype, not a checkout</span><button type="button" data-play hidden>Play chat to shirt</button></figcaption></figure></article>
+</section></main>
+<footer class="shell footer" id="contact"><div><strong>Queens, New York · Fully remote</strong><p>U.S. Army Reserve veteran · Founder, Independent Projects at Eggheaded Steel, Inc.</p></div><nav aria-label="Further information"><a href="https://jonbold11.github.io/portfolio/">Full project log</a><a href="https://jonbold11.github.io/portfolio/#concierge">Try the AI concierge</a><a href="mailto:jserrano1130@gmail.com">Email Jon</a></nav></footer>
+<script>
+'use strict';
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+const filmSettings = {
+ handoff: {marks:[0,2200,4900,7400,11000], replay:'Replay handoff'},
+ address: {marks:[0,1700,3500,4900,7300,11100], replay:'Replay address check'},
+ print: {marks:[0,3500,6600,9650,13600], replay:'Replay chat to shirt'},
+ token: {marks:[0,2100,4250,7100,11300], replay:'Replay the decision'}
+};
+for (const film of document.querySelectorAll('[data-film]')) {
+ const {marks,replay} = filmSettings[film.dataset.film];
+ const button = film.querySelector('[data-play]');
+ const visual = film.querySelector('.frame') || film.querySelector('svg');
+ const scenes = [...film.querySelectorAll('.scene')];
+ const label = button.textContent;
+ let timers = [], queued, observer, visible = false, autoCount = 0, optedOut = false;
+ let mode = null;
+ const canObserve = Boolean(visual && 'IntersectionObserver' in window);
+ function resetVisual() {
+  timers.forEach(clearTimeout); timers = [];
+  film.classList.remove('playing');
+  delete film.dataset.step;
+  scenes.forEach(el => el.classList.remove('on'));
+ }
+ function cancelQueue() { clearTimeout(queued); queued = undefined; }
+ function finish() {
+  cancelQueue(); resetVisual(); mode = null;
+  button.textContent = autoCount || button.textContent !== label ? replay : label;
+  button.hidden = reduced.matches;
+ }
+ function schedule(delay) {
+  cancelQueue();
+  if (!visible || document.hidden || reduced.matches || optedOut || autoCount >= 3 || mode) return;
+  queued = setTimeout(() => {
+   queued = undefined;
+   if (visible && !document.hidden && !reduced.matches && !optedOut && autoCount < 3 && !mode) start('auto');
+  },delay);
+ }
+ function start(kind) {
+  if (kind === 'auto') autoCount++;
+  mode = kind;
+  button.hidden = false;
+  button.textContent = 'Stop animation';
+  film.classList.add('playing');
+  function stage(i) {
+   if (i === marks.length - 1) {
+    const automatic = mode === 'auto';
+    finish();
+    if (automatic && autoCount < 3) schedule(650);
+    return;
+   }
+   film.dataset.step = i;
+   scenes.forEach((el,j) => el.classList.toggle('on',i === j));
+  }
+  stage(0);
+  timers = marks.slice(1).map((t,i) => setTimeout(() => stage(i+1),t));
+ }
+ function fits() {
+  return canObserve && visual.getBoundingClientRect().height <= document.documentElement.clientHeight;
+ }
+ function updateIdleControl() {
+  if (mode) return;
+  button.hidden = reduced.matches || (fits() && !optedOut && autoCount === 0);
+ }
+ updateIdleControl();
+ button.addEventListener('click', () => {
+  if (reduced.matches) return;
+  const stopRequested = Boolean(mode);
+  optedOut = true;
+  cancelQueue();
+  if (stopRequested) finish();
+  else start('manual');
+ });
+ reduced.addEventListener('change', () => {
+  if (reduced.matches) finish();
+  else { updateIdleControl(); schedule(450); }
+ });
+ document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+   cancelQueue();
+   if (mode === 'auto') finish();
+  } else schedule(450);
+ });
+ if (canObserve) {
+  observer = new IntersectionObserver(([entry]) => {
+   visible = entry.isIntersecting && entry.intersectionRatio >= 1;
+   if (visible) schedule(450);
+   else {
+    cancelQueue();
+    if (mode === 'auto') finish();
+   }
+  },{threshold:[0,1]});
+  observer.observe(visual);
+  window.addEventListener('resize',updateIdleControl,{passive:true});
+ }
+}
+
+</script>
 </body></html>
