@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- draft layout: keep out of search engines -->
+<title>Jon Serrano — AI implementation and automation</title>
+<meta name="description" content="I build AI workflows that solve problems before they cost you money, and I document them so your team can run them without me.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tile:#F2F4F3; --tile-2:#E4E7E6; --sign:#121314; --sign-2:#202224;
+  --ink:#121314; --ink-2:#3B3F43; --ink-3:#5F6367; --on-sign:#FFFFFF; --on-sign-2:#A9AEB3;
+  --service:#1B5FAA; --build:#E2561A; --ai:#00965E; --ai-text:#007A4D; --recovery:#8A8F94; --edge:#FFD100;
+  --f:"Archivo",system-ui,sans-serif;
+  --gut:clamp(1.1rem,4vw,3rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tile);color:var(--ink);font:400 1.02rem/1.55 var(--f);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+::selection{background:var(--edge);color:var(--sign)}
+:focus-visible{outline:3px solid var(--edge);outline-offset:3px;box-shadow:0 0 0 6px var(--sign)}
+.wrap{max-width:84rem;margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* line bullets: plain colored discs, no letters */
+.dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.08em;flex:none}
+.dot.s{background:var(--service)} .dot.b{background:var(--build)} .dot.a{background:var(--ai)} .dot.r{background:var(--recovery)}
+
+/* ---------- station sign band (top) ---------- */
+.mast{background:var(--sign);color:var(--on-sign)}
+.mast .wrap{display:flex;align-items:center;gap:1rem 2rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
+.mast .name{font:800 1.35rem/1 var(--f);font-stretch:85%;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.mast .lines{display:flex;gap:.35rem;margin:0}
+.mast .what{margin:0;flex:1 1 22rem;font:500 .92rem/1.35 var(--f);color:var(--on-sign-2)}
+.mast .what b{color:var(--on-sign);font-weight:600}
+.edge-btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.15rem;background:var(--edge);color:var(--sign);
+  font:800 1rem/1 var(--f);font-stretch:90%;text-decoration:none;border-radius:2px;white-space:nowrap;
+  background-image:radial-gradient(rgba(18,19,20,.16) 1.6px,transparent 1.8px);background-size:9px 9px}
+.edge-btn:hover{background-color:#FFE04D}
+.edge-btn svg{width:1.1em;height:1.1em}
+.stripes{height:10px;display:grid;grid-template-columns:3fr 2fr 2fr 3fr}
+.stripes i:nth-child(1){background:var(--service)} .stripes i:nth-child(2){background:var(--recovery)}
+.stripes i:nth-child(3){background:var(--build)} .stripes i:nth-child(4){background:var(--ai)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(2.4rem,5vw,4rem);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:2rem clamp(2rem,4vw,4rem);align-items:center}
+h1{margin:0;font:850 clamp(2.4rem,6.4vw,5.6rem)/.95 var(--f);font-stretch:72%;letter-spacing:-.015em;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--edge) 58%,var(--edge) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em}
+.hero-low{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem 1.4rem;align-items:center}
+.hero-low .ways{grid-column:1/-1}
+.portrait{display:block;width:clamp(5.5rem,11vw,8.5rem);height:auto;border-radius:50%;border:5px solid var(--sign);background:var(--sign)}
+.bridge{margin:0;font:500 clamp(1.08rem,1.8vw,1.3rem)/1.4 var(--f);max-width:30ch;color:var(--ink-2)}
+/* wayfinding rows: links as directional signs */
+.ways{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.ways a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;padding:.55rem .95rem;background:var(--sign);color:var(--on-sign);
+  text-decoration:none;font:700 1rem/1.15 var(--f);font-stretch:90%;border-radius:2px}
+.ways a .arr{font-size:1.3em;line-height:1;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ways a:hover .arr{transform:translateX(4px)}
+.ways a:hover{background:var(--sign-2)}
+
+/* ---------- section sign ---------- */
+.stop{padding:clamp(2.6rem,6vw,4.5rem) 0}
+.stop + .stop{border-top:2px solid var(--sign)}
+.sign{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 1.3rem;padding:.55rem .9rem .55rem .7rem;background:var(--sign);color:var(--on-sign);
+  font:700 .95rem/1.1 var(--f);font-stretch:88%;border-radius:2px}
+.sign .dot{width:1.05em;height:1.05em;box-shadow:0 0 0 2px var(--sign),0 0 0 3.5px currentColor}
+h2{margin:0 0 .9rem;font:850 clamp(1.8rem,3.8vw,3.1rem)/1 var(--f);font-stretch:75%;letter-spacing:-.01em;max-width:22ch;text-wrap:balance}
+.lede{margin:0 0 1.2rem;font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:38rem;color:var(--ink-2)}
+.fine{margin:1rem 0 0;font:500 .86rem/1.55 var(--f);color:var(--ink-3);max-width:46rem}
+.links{display:flex;flex-wrap:wrap;gap:4px;margin:1.2rem 0 0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 .85rem;border:2px solid var(--sign);border-radius:2px;
+  text-decoration:none;font:700 .95rem/1 var(--f);font-stretch:90%}
+.links a:hover{background:var(--sign);color:var(--on-sign)}
+
+/* ---------- departures board (token tracker) ---------- */
+.tt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:2rem 3.5rem;align-items:start}
+.board{background:var(--sign);color:var(--on-sign);border-radius:3px;padding:1.1rem 1.2rem 1.3rem;box-shadow:0 18px 40px -22px rgba(18,19,20,.55)}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0 0 .6rem;font:600 .8rem/1.2 var(--f);color:var(--on-sign-2);text-transform:uppercase;letter-spacing:.09em}
+.board table{width:100%;border-collapse:collapse}
+.board th{font:600 .74rem/1.2 var(--f);text-transform:uppercase;letter-spacing:.09em;color:var(--on-sign-2);text-align:left;padding:.35rem .4rem .5rem;border-bottom:1px solid #34383C}
+.board th.n,.board td.n{text-align:right}
+.board td{padding:.75rem .4rem;border-bottom:1px solid #2A2D30;vertical-align:top}
+.board tr:last-child td{border-bottom:0}
+.board .att{font:700 1.02rem/1.2 var(--f);font-stretch:90%}
+.board .why{display:block;margin-top:.25rem;font:400 .84rem/1.4 var(--f);color:var(--on-sign-2);max-width:26rem}
+.board .pct{font:850 clamp(1.6rem,3vw,2.2rem)/1 var(--f);font-stretch:80%;white-space:nowrap}
+.board .st{display:inline-block;margin-top:.45rem;padding:.2rem .45rem;font:700 .74rem/1.1 var(--f);text-transform:uppercase;letter-spacing:.06em;border-radius:2px;background:#2A2D30;color:#E9ECEE;white-space:nowrap}
+.board tr.now .att,.board tr.now .pct{color:#3FD08F}
+.board tr.now .st{background:var(--ai);color:var(--sign)}
+.board tr.miss .st{background:var(--build);color:var(--sign)}
+.board .bar{position:relative;height:6px;margin-top:.55rem;background:#2A2D30;border-radius:3px}
+.board .bar i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#E9ECEE;border-radius:3px;transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.board tr.now .bar i{background:#3FD08F}
+.board .bar b{position:absolute;top:-5px;bottom:-5px;left:calc(50%/60*100);border-left:2px dashed var(--edge)}
+.board.pending .bar i{transform:scaleX(0)}
+.goal{display:flex;align-items:center;gap:.5rem;margin:.9rem 0 0;font:500 .82rem/1.3 var(--f);color:var(--on-sign-2)}
+.goal i{width:18px;border-top:2px dashed var(--edge)}
+
+/* ---------- transfers (army -> ai) ---------- */
+.xfer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem 3.5rem;align-items:start}
+.xhead{display:grid;grid-template-columns:1fr 3.2rem 1fr;gap:0 .6rem;padding:0 0 .7rem;font:700 .8rem/1.2 var(--f);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.xhead span{display:flex;align-items:center;gap:.45rem}
+.xrow{border-top:2px solid var(--sign)}
+.xrow:last-child{border-bottom:2px solid var(--sign)}
+.xrow summary{list-style:none;display:grid;grid-template-columns:1fr 3.2rem 1fr;gap:.6rem;align-items:center;min-height:64px;padding:.8rem 0;cursor:pointer}
+.xrow summary::-webkit-details-marker{display:none}
+.xrow .army{font:600 1.02rem/1.25 var(--f);color:var(--ink-2)}
+.xrow .ai{font:800 1.12rem/1.2 var(--f);font-stretch:88%;display:flex;justify-content:space-between;gap:.6rem;align-items:center}
+.xrow .ai::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--sign);border-radius:50%;font:700 1rem/1 var(--f);transition:transform .25s}
+.xrow[open] .ai::after{transform:rotate(45deg)}
+/* the transfer connector: two line stations joined */
+.tx{position:relative;height:22px}
+.tx::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:10px;transform:translateY(-50%);background:var(--sign);border-radius:5px}
+.tx i{position:absolute;top:50%;width:18px;height:18px;transform:translateY(-50%);border-radius:50%;border:3px solid var(--sign)}
+.tx i:first-child{left:0;background:var(--service)} .tx i:last-child{right:0;background:var(--ai)}
+.xrow p{margin:0 0 1.1rem;padding:.8rem 1rem;background:var(--tile-2);border-left:6px solid var(--service);font-size:.95rem;color:var(--ink-2);max-width:40rem}
+
+/* ---------- concierge ---------- */
+.guide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem 3.5rem;align-items:start}
+.pointer{position:relative;margin:0;padding:1.3rem 1.3rem 1.3rem 4.4rem;background:var(--edge);color:var(--sign);border-radius:3px;font:600 1.12rem/1.4 var(--f)}
+.pointer b{font-weight:850}
+.pointer a{font-weight:800}
+.pointer svg{position:absolute;left:1.1rem;top:1.25rem;width:2.3rem;height:2.3rem}
+.strip{list-style:none;margin:1.6rem 0 0;padding:0;position:relative}
+.strip::before{content:"";position:absolute;left:7px;top:.8rem;bottom:1.6rem;width:6px;background:var(--ai);border-radius:3px}
+.strip li{position:relative;padding:.35rem 0 .9rem 2.4rem;font:600 1rem/1.35 var(--f)}
+.strip li::before{content:"";position:absolute;left:0;top:.45rem;width:20px;height:20px;border-radius:50%;background:var(--tile);border:4px solid var(--sign)}
+.strip li:last-child::before{background:var(--sign)}
+
+/* ---------- poster frames (watch, testimonial) ---------- */
+.poster-pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem 3.5rem;align-items:center}
+.frame{background:var(--sign);padding:10px;border-radius:4px;box-shadow:0 22px 44px -26px rgba(18,19,20,.6)}
+.frame video{display:block;width:100%;height:auto;border-radius:1px;background:#000}
+.stops4{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.stops4::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:6px;background:var(--build);border-radius:3px}
+.stops4 li{position:relative;padding-top:2.1rem;padding-right:.6rem;font:600 .92rem/1.3 var(--f)}
+.stops4 li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--tile);border:5px solid var(--sign)}
+.quote{margin:0;background:var(--sign);color:var(--on-sign);border-radius:4px;padding:clamp(1.4rem,3vw,2.2rem)}
+.quote blockquote{margin:0;font:500 clamp(1.08rem,1.7vw,1.3rem)/1.5 var(--f)}
+.quote mark{background:var(--edge);color:var(--sign);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:700}
+.quote figcaption{display:flex;align-items:center;gap:.9rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid #34383C}
+.quote figcaption img{width:3.4rem;height:3.4rem;border-radius:50%;object-fit:cover;border:3px solid var(--build)}
+.quote figcaption b{display:block;font:800 1rem/1.2 var(--f)}
+.quote figcaption span{display:block;font:500 .86rem/1.3 var(--f);color:var(--on-sign-2)}
+
+/* ---------- pixtokai ---------- */
+.side-stop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2rem 1.6rem;align-items:start;max-width:56rem}
+.side-stop .badge{width:4.2rem;height:4.2rem;border-radius:50%;background:var(--ai);border:6px solid var(--sign);display:grid;place-items:center;color:var(--sign);font:850 1rem/1 var(--f);font-stretch:80%}
+.side-stop p{margin:0 0 .6rem;max-width:40rem}
+
+/* ---------- the line map (signature) ---------- */
+.map{margin:1.8rem 0 0;background:#FFFFFF;border:2px solid var(--sign);border-radius:4px;padding:clamp(1rem,2.5vw,1.8rem)}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map text{font-family:var(--f)}
+.map .seg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map .draw{transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem 2rem;margin:1.4rem 0 0;padding:0;list-style:none;font-size:.95rem}
+.legend li{display:flex;gap:.6rem;align-items:baseline}
+.legend .yr{font:700 .86rem/1 var(--f);color:var(--ink-3);min-width:4.6rem}
+.gapline{margin:2rem 0 0;max-width:46rem;font:600 clamp(1.1rem,1.8vw,1.3rem)/1.45 var(--f)}
+.gapline span{background:linear-gradient(transparent 62%,#D9DCDB 62%)}
+
+/* ---------- terminus ---------- */
+.terminus{background:var(--sign);color:var(--on-sign);margin-top:clamp(2rem,5vw,3rem)}
+.terminus .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.6rem 2rem;align-items:center;padding-top:clamp(2rem,5vw,3rem);padding-bottom:clamp(2rem,5vw,3rem)}
+.terminus .deeper{margin:0}
+.terminus .deeper a{display:inline-flex;align-items:center;gap:.9rem;text-decoration:none;font:850 clamp(1.8rem,4.5vw,3.4rem)/1 var(--f);font-stretch:75%}
+.terminus .deeper a .arr{display:inline-grid;place-items:center;width:1.2em;height:1.2em;border-radius:50%;background:var(--edge);color:var(--sign);font-size:.7em;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.terminus .deeper a:hover .arr{transform:translateX(6px)}
+.contact{margin:0;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:center;font:600 1rem/1.3 var(--f);grid-column:1/-1;border-top:1px solid #34383C;padding-top:1.2rem}
+.contact .avail{color:var(--on-sign-2);font-weight:500;margin-right:.4rem}
+.contact a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .tt,.xfer,.guide,.poster-pair{grid-template-columns:1fr}
+  .poster-pair.flip .frame,.poster-pair.flip .quote{order:2}
+}
+@media (max-width:560px){
+  .mast .what{flex-basis:100%;order:3}
+  .mast .wrap{justify-content:space-between}
+  .hero-low{grid-template-columns:auto minmax(0,1fr);gap:1.1rem}
+  .portrait{width:4.6rem;border-width:4px}
+  .bridge{font-size:1.02rem}
+  .mast .lines{display:none}
+  .xhead,.xrow summary{grid-template-columns:1fr 2.6rem 1fr}
+  .xrow .army{font-size:.92rem} .xrow .ai{font-size:1rem}
+  .stops4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.2rem}
+  .stops4::before{display:none}
+  .board{padding:.9rem .8rem 1rem}
+  .board .why{font-size:.8rem}
+  .terminus .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* this layout carries its own Book a call (top band and terminus), so the kit's floating copy stays hidden here */
+.concierge-book{display:none!important}
+</style>
+<!-- concierge:head --><script src="/portfolio/concierge/page-scope.js"></script><!-- /concierge:head -->
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="name">Jon Serrano</p>
+    <p class="lines" aria-hidden="true"><span class="dot s"></span><span class="dot r"></span><span class="dot b"></span><span class="dot a"></span></p>
+    <p class="what"><b>AI implementation &amp; automation</b> · Army veteran · Remote · English · Spanish</p>
+    <a class="edge-btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a call</a>
+  </div>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <h1>I build AI workflows that solve problems <em>before they cost you money</em>, and I document them so your team can run them without me.</h1>
+  <div class="hero-low">
+    <img class="portrait" src="media/jon-studio-portrait.jpg" alt="Studio portrait of Jonathan Serrano" width="900" height="900" decoding="async">
+    <p class="bridge">My own AI use grew faster than I could keep up with, so I built a way to measure where it went.</p>
+    <ul class="ways">
+      <li><a href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html">evaluation <span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html#code">code excerpts <span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="https://jonbold11.github.io/portfolio/evidence/how-i-work.html">my SOPs <span class="arr" aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stop" id="token-tracker">
+  <div class="tt">
+    <div>
+      <p class="sign"><span class="dot a"></span>Token Tracker · Nov 2026</p>
+      <h2>About 40% fewer AI tokens, with quality held.</h2>
+      <p class="lede">Most of the saving comes from one model setting. My method adds about 13% on top, without thinner tests.</p>
+      <p class="fine">Tokens are the units AI use is metered in; I pay a flat subscription, so this measures usage · 3 real test-writing tasks · today's figure is the average of 2 runs · every result passed the same test</p>
+    </div>
+    <div class="board pending" id="board">
+      <p class="board-head"><span>Fewer tokens than a plain session</span></p>
+      <table>
+        <caption class="sr">Savings against a plain AI session at each attempt</caption>
+        <thead><tr><th scope="col">Attempt</th><th scope="col" class="n">Saving</th></tr></thead>
+        <tbody>
+          <tr class="miss"><td><span class="att">First method</span><span class="why">8.3% fewer tokens. The AI barely used the code map I gave it.</span><div class="bar" style="--w:13.83%"><i></i><b></b></div></td><td class="n"><span class="pct">8.3%</span><br><span class="st">missed goal</span></td></tr>
+          <tr><td><span class="att">Improved context</span><span class="why">24.0% fewer. Delivered the context where the AI would use it.</span><div class="bar" style="--w:40%"><i></i><b></b></div></td><td class="n"><span class="pct">24.0%</span><br><span class="st">fixed cause</span></td></tr>
+          <tr><td><span class="att">Lean setup</span><span class="why">51.2% fewer, but a blind AI reviewer found thinner tests.</span><div class="bar" style="--w:85.33%"><i></i><b></b></div></td><td class="n"><span class="pct">51.2%</span><br><span class="st">thinner tests</span></td></tr>
+          <tr class="now"><td><span class="att">Today's setup</span><span class="why">40.7% fewer, average of 2 runs. Most thorough tests on 2 of 3 tasks, judged blind.</span><div class="bar" style="--w:67.83%"><i></i><b></b></div></td><td class="n"><span class="pct">40.7%</span><br><span class="st">quality back</span></td></tr>
+        </tbody>
+      </table>
+      <p class="goal"><i></i>my 50% goal</p>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="army">
+  <div class="xfer">
+    <div>
+      <p class="sign"><span class="dot s"></span>Where the habits come from</p>
+      <h2>What the Army taught me, applied to AI.</h2>
+    </div>
+    <div>
+      <div class="xhead" aria-hidden="true"><span><span class="dot s"></span>In the Army</span><span></span><span><span class="dot a"></span>With AI</span></div>
+      <details class="xrow"><summary><span class="army">Asked sheikhs what to build</span><span class="tx" aria-hidden="true"><i></i><i></i></span><span class="ai">Requirements before code</span></summary>
+        <p>Iraq, 2004–05. My assessments with local leaders became building plans, including a rebuilt courthouse in Baghdad.</p></details>
+      <details class="xrow"><summary><span class="army">Trained a backup radio operator</span><span class="tx" aria-hidden="true"><i></i><i></i></span><span class="ai">No single point of failure</span></summary>
+        <p>Iraq, 2004–05. The unit's only radio operator, I got a cleared backup authorized and trained so encryption never depended on me alone.</p></details>
+      <details class="xrow"><summary><span class="army">Kept a truck-tracking network running</span><span class="tx" aria-hidden="true"><i></i><i></i></span><span class="ai">Keeps automations monitored</span></summary>
+        <p>Kuwait, 2010–11. As a sergeant I led an eight-person section running the systems that tracked our trucks during the drawdown.</p></details>
+      <details class="xrow"><summary><span class="army">No classified access without clearance</span><span class="tx" aria-hidden="true"><i></i><i></i></span><span class="ai">Least privilege for AI</span></summary>
+        <p>Kuwait, 2010–11. I issued access to the classified network (SIPRNet) only after clearance. My AI runs in a throwaway copy and can run only its task's check.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="concierge">
+  <div class="guide">
+    <div>
+      <p class="sign"><span class="dot a"></span>Portfolio concierge · Dec 2026</p>
+      <h2>The AI guide on this page. I built it.</h2>
+      <p class="lede">It shows you around, books a real interview on my calendar, and keeps the conversation going as you move between pages.</p>
+      <ul class="links">
+        <li><a href="https://jonbold11.github.io/portfolio/#concierge">the story <span aria-hidden="true">→</span></a></li>
+        <li><a href="https://jonbold11.github.io/portfolio/evidence/concierge.html">how it's built and tested <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="pointer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 9v9H9"/></svg><b>Try it now.</b> Talk to it or type, from the button in the corner of your screen. Or skip it and <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener">book a call</a>.</p>
+      <h3 class="sr">What's behind it</h3>
+      <ol class="strip"><li>Answers only from an approved snapshot of this portfolio</li><li>Checks my calendars before it offers a time</li><li>Says "booked" only after the calendar confirms</li></ol>
+      <p class="fine">129 automated code tests · 19 behavior tests run as simulated conversations · calls end at 5 minutes · AI writes my code; I write the requirements, the rules and the tests, and I decide what ships · built on a reusable receptionist kit that no paying client uses yet</p>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="watch">
+  <div class="poster-pair">
+    <div class="frame">
+      <video src="media/watch-demo.mp4" poster="media/watch-demo-poster.jpg" autoplay muted loop playsinline preload="metadata"
+        aria-label="Demo: a timer is set on the round parent dial, rainbow fluid drains on the watch, a leaf appears, a tap reveals an ant for the letter A, and the dial moves on to B."></video>
+    </div>
+    <div>
+      <p class="sign"><span class="dot b"></span>Built for real people</p>
+      <h2>A watch and parent dial I built for my daughter.</h2>
+      <p class="lede">No phone needed, and she can see time pass.</p>
+      <h3 class="sr">How it works</h3>
+      <ol class="stops4"><li>Set it on the dial</li><li>Time drains away</li><li>Tap the leaf</li><li>Meet the letter's creature</li></ol>
+      <p class="fine">Two small wireless boards (ESP32) talking to each other · 15 automated test programs · tested on the real devices</p>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="handoff">
+  <div class="poster-pair flip">
+    <div>
+      <p class="sign"><span class="dot b"></span>In her words</p>
+      <h2>I built her an automation and taught her AI. She outgrew it.</h2>
+      <p class="lede">She now runs her own social media marketing agency.</p>
+      <p class="fine">Built in Make · started with TikTok, then adapted for other platforms in about a week · she reported using it for seven to eight months</p>
+    </div>
+    <figure class="quote">
+      <blockquote>Jon built me a TikTok automation, and we spent about a week adapting it for other platforms. I used it for seven or eight months, and along the way <mark>he taught me how to use AI on my own.</mark> I eventually outgrew the workflow, but it helped me get started. Now I run a social media marketing agency and manage several mortgage broker accounts, and even helped UWM create their two-day, in-person AI course for loan officers.</blockquote>
+      <figcaption><img src="media/p-pointer.jpg" alt="P. Pointer" width="160" height="160" loading="lazy"><div><b>P. Pointer</b><span>Runs a social media marketing agency</span></div></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stop" id="pixtokai">
+  <div class="side-stop">
+    <span class="badge" aria-hidden="true">2024</span>
+    <div>
+      <p class="sign"><span class="dot a"></span>Independent project · 2024</p>
+      <h2>PixTokAi</h2>
+      <p>I built a prototype connecting generated artwork to Printify through Firebase and REST APIs. I worked with JSON payloads for image uploads, product variants, and print placement.</p>
+      <ul class="links"><li><a href="https://jonbold11.github.io/portfolio/#pixtokai">read the full-log entry <span aria-hidden="true">→</span></a></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="path">
+  <p class="sign"><span class="dot r"></span>The path</p>
+  <h2>Service, recovery, and AI.</h2>
+  <figure class="map" role="img" aria-label="Line map: Iraq 2004 to 2005 and Kuwait 2010 to 2011 on the service line; recovery from injuries sustained in military service from 2011 onward, continuing to the present; Eggheaded Steel independent projects from 2017 to present running alongside that recovery; an AI branch with PixTokAi in 2024 and Token Tracker in 2026.">
+    <svg id="linemap" aria-hidden="true"></svg>
+  </figure>
+  <ul class="legend">
+    <li><span class="dot s"></span><span class="yr">2004–05</span><span><b>Iraq</b>: civil affairs, radios and encryption</span></li>
+    <li><span class="dot s"></span><span class="yr">2010–11</span><span><b>Kuwait</b>: sergeant, led an eight-person section</span></li>
+    <li><span class="dot r"></span><span class="yr">2011–now</span><span><b>Recovery</b> from service injuries</span></li>
+    <li><span class="dot b"></span><span class="yr">2017–now</span><span><b>Eggheaded Steel</b>: independent projects (recovery continued)</span></li>
+    <li><span class="dot a"></span><span class="yr">2024</span><span><b>PixTokAi</b></span></li>
+    <li><span class="dot a"></span><span class="yr">2026</span><span><b>Token Tracker</b></span></li>
+  </ul>
+  <p class="gapline"><span>After the Army, I spent years recovering from injuries sustained in military service.</span> In 2017 I started my own company, Eggheaded Steel, and kept building while I recovered. Artwork came first, then an app wired to real APIs. Since 2024 it's been AI workflows that other people run.</p>
+</section>
+
+</main>
+
+<footer class="terminus">
+  <div class="wrap">
+    <p class="deeper"><a href="https://jonbold11.github.io/portfolio/">Read the full log <span class="arr" aria-hidden="true">→</span></a></p>
+    <a class="edge-btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book a call</a>
+    <p class="contact"><span class="avail">Queens, New York · remote</span><a href="mailto:jserrano1130@gmail.com">jserrano1130@gmail.com</a><a href="tel:+19297200186">929-720-0186</a><a href="https://github.com/JonBold11">github</a></p>
+  </div>
+</footer>
+
+<script>
+// ---------- departures board: bars fill once when seen ----------
+(function(){
+  const b=document.getElementById('board');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){b.classList.remove('pending');return}
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){b.classList.remove('pending');o.disconnect()}},{threshold:.35}).observe(b);
+})();
+// reduced motion: don't autoplay the demo
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('#watch video');v.removeAttribute('autoplay');v.pause();v.controls=true;}
+
+// ---------- the line map ----------
+(function(){
+  const svg=document.getElementById('linemap'), NS='http://www.w3.org/2000/svg';
+  const C={s:'#1B5FAA',r:'#8A8F94',b:'#E2561A',a:'#00965E',k:'#121314',w:'#FFFFFF',m:'#5F6367'};
+  const Y0=2003.3,Y1=2027.2,NOW=2026.95;
+  let drawn=false;
+  function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  function txt(x,y,s,o){const t=el('text',Object.assign({x,y,'font-size':13,'font-weight':700,fill:C.k},o||{}));t.textContent=s;return t}
+  function draw(){
+    svg.innerHTML='';
+    const vertical=svg.parentNode.clientWidth<640;
+    let W,H,pos;
+    if(!vertical){
+      W=1000;H=330;const L=30,R=70;
+      const x=y=>L+(y-Y0)/(Y1-Y0)*(W-L-R);
+      // tracks: service on top row, recovery middle, build lower, ai branch rises
+      const yS=88,yR=158,yB=214,yA=270;
+      pos={W,H,
+        seg:[
+          ['s',`M${x(2004)} ${yS} L${x(2011)} ${yS} Q${x(2011.6)} ${yS} ${x(2011.6)} ${yS+20} L${x(2011.6)} ${yR-20} Q${x(2011.6)} ${yR} ${x(2012.2)} ${yR}`],
+          ['r',`M${x(2012.2)} ${yR} L${x(NOW)} ${yR}`,true],
+          ['b',`M${x(2017)} ${yR} Q${x(2017.6)} ${yR} ${x(2017.6)} ${yR+18} Q${x(2017.6)} ${yB} ${x(2018.2)} ${yB} L${x(NOW)} ${yB}`],
+          ['a',`M${x(2023.6)} ${yB} Q${x(2024.1)} ${yB} ${x(2024.1)} ${yB+20} Q${x(2024.1)} ${yA} ${x(2024.6)} ${yA} L${x(NOW)} ${yA}`],
+        ],
+        stations:[
+          {x:x(2004.6),y:yS,t:'Iraq',sub:'2004–05',ly:-40},
+          {x:x(2010.6),y:yS,t:'Kuwait',sub:'2010–11',ly:-40},
+          {x:x(2012.2),y:yR,t:'Recovery',sub:'2011–now',minor:true,ly:-40,anc:'start',lx:6},
+          {x:x(2018.2),y:yB,t:'Eggheaded Steel',sub:'2017–now',minor:true,ly:30,anc:'start',lx:-8},
+          {x:x(2024.6),y:yA,t:'PixTokAi',sub:'2024',ly:-32,anc:'start',lx:14},
+          {x:x(NOW),y:yA,t:'Token Tracker',sub:'2026',end:true,ly:30,anc:'end',lx:14},
+        ],
+        ticks:[2004,2010,2017,2024].map(y=>({x:x(y),y:16,s:String(y)})).concat([{x:x(NOW),y:16,s:'now'}]),
+        nowLine:{x1:x(NOW),y1:26,x2:x(NOW),y2:yR-8}
+      };
+    }else{
+      W=360;H=620;const T=30,B=40;
+      const y=v=>T+(v-Y0)/(Y1-Y0)*(H-T-B);
+      const xS=30,xR=95,xB=160,xA=215;
+      pos={W,H,
+        seg:[
+          ['s',`M${xS} ${y(2004)} L${xS} ${y(2011)} Q${xS} ${y(2011.6)} ${xS+20} ${y(2011.6)} L${xR-20} ${y(2011.6)} Q${xR} ${y(2011.6)} ${xR} ${y(2012.2)}`],
+          ['r',`M${xR} ${y(2012.2)} L${xR} ${y(NOW)}`,true],
+          ['b',`M${xR} ${y(2017)} Q${xR} ${y(2017.6)} ${xR+18} ${y(2017.6)} Q${xB} ${y(2017.6)} ${xB} ${y(2018.2)} L${xB} ${y(NOW)}`],
+          ['a',`M${xB} ${y(2023.6)} Q${xB} ${y(2024.1)} ${xB+20} ${y(2024.1)} Q${xA} ${y(2024.1)} ${xA} ${y(2024.6)} L${xA} ${y(NOW)}`],
+        ],
+        stations:[
+          {x:xS,y:y(2004.6),t:'Iraq',sub:'2004–05',side:'r'},
+          {x:xS,y:y(2010.6),t:'Kuwait',sub:'2010–11',side:'r'},
+          {x:xR,y:y(2012.9),t:'Recovery',sub:'2011–now',side:'r',minor:true},
+          {x:xB,y:y(2018.9),t:'Eggheaded Steel',sub:'2017–now',side:'r',minor:true},
+          {x:xA,y:y(2024.6),t:'PixTokAi',sub:'2024',side:'r'},
+          {x:xA,y:y(NOW),t:'Token Tracker',sub:'2026',side:'r',end:true},
+        ],
+        ticks:[],
+        nowLine:null
+      };
+    }
+    svg.setAttribute('viewBox',`0 0 ${pos.W} ${pos.H}`);
+    pos.ticks.forEach(t=>txt(t.x,t.y,t.s,{'font-size':12,'font-weight':600,fill:C.m,'text-anchor':t.anchor||'middle'}));
+    if(pos.nowLine) el('line',Object.assign({stroke:C.m,'stroke-width':1.5,'stroke-dasharray':'3 4'},pos.nowLine));
+    const segs=pos.seg.map(([c,d,dashed])=>{
+      const p=el('path',{d,class:'seg',stroke:C[c],'stroke-width':vertical?9:11});
+      return p;
+    });
+    // recovery as a hatched track: overlay white dashes so it reads as a different kind of line
+    const rp=segs[1];
+    el('path',{d:rp.getAttribute('d'),class:'seg',stroke:C.w,'stroke-width':vertical?3:3.5,'stroke-dasharray':'10 8'});
+    pos.stations.forEach(s=>{
+      const r=s.end?11:s.minor?7:9;
+      el('circle',{cx:s.x,cy:s.y,r,fill:s.end?C.k:C.w,stroke:C.k,'stroke-width':s.end?0:4});
+      if(s.end) el('circle',{cx:s.x,cy:s.y,r:4.5,fill:C.w});
+      let lx=s.x,ly,anc='middle';
+      if(!vertical){
+        ly=s.y+s.ly; if(s.anc){anc=s.anc;lx=s.x+(s.lx||0)}
+      }else{
+        anc=s.side==='r'?'start':'end';lx=s.side==='r'?s.x+18:s.x-18;ly=s.y-2;
+      }
+      txt(lx,ly,s.t,{'font-size':vertical?15:16,'font-weight':800,'text-anchor':anc});
+      txt(lx,ly+16,s.sub,{'font-size':12,'font-weight':600,fill:C.m,'text-anchor':anc});
+    });
+    // draw-on animation, once
+    if(!drawn&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      segs.forEach((p,i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.classList.add('draw');p.style.transitionDelay=(i*.35)+'s'});
+      const go=()=>{drawn=true;segs.forEach(p=>p.style.strokeDashoffset=0)};
+      if('IntersectionObserver' in window) new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.3}).observe(svg);
+      else go();
+    }
+  }
+  draw();
+  let last=svg.parentNode.clientWidth<640;
+  addEventListener('resize',()=>{const v=svg.parentNode.clientWidth<640;if(v!==last){last=v;drawn=true;draw()}});
+})();
+</script>
+<!-- concierge:body -->
+<script data-concierge-keep>window.__cPage && window.__cPage.end();</script>
+<style data-concierge-keep>body{padding-bottom:6rem}.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}.concierge-book a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#16181A;color:#F2EEE5;border-radius:3px;text-decoration:none;font:600 15px/1 "Public Sans",system-ui,sans-serif}.concierge-book a:hover{background:#B33B0A}@media (max-width:640px){body{padding-bottom:0}.concierge-book{position:static;padding:1.5rem 1.5rem 7rem}}</style>
+<div data-concierge-keep class="concierge-book">
+  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener">Book a call</a>
+</div>
+<elevenlabs-convai agent-id="agent_7401m8x4jc7ke9eaw2n2j4k00kg9"></elevenlabs-convai>
+<script data-concierge-keep src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script data-concierge-keep src="/portfolio/concierge/layer-nav.js"></script>
+<!-- /concierge:body -->
+</body>
+</html>
