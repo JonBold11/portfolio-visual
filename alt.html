@@ -198,6 +198,9 @@ h2{margin:0 0 .9rem;font:850 clamp(1.8rem,3.8vw,3.1rem)/1 var(--f);font-stretch:
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* this layout carries its own Book a call (top band and terminus), so the kit's floating copy stays hidden here */
 .concierge-book{display:none!important}
+/* keep the last row clear of the voice-guide bar, which floats over the bottom of the screen */
+.terminus .wrap{padding-bottom:calc(clamp(2rem,5vw,3rem) + 96px)}
+@media (max-width:640px){.terminus .wrap{padding-bottom:132px}}
 </style>
 <!-- concierge:head --><script src="/portfolio/concierge/page-scope.js"></script><!-- /concierge:head -->
 </head>
