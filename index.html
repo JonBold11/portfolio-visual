@@ -1,351 +1,466 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><!-- draft: keep out of search engines until launch -->
-<title>Jon Serrano — AI implementation and automation</title>
-<meta name="description" content="I build AI workflows that solve problems before they cost you money, and I document them so your team can run them without me.">
-<!-- link previews (texts, chat apps): without these, apps guess an image from the page -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://jonbold11.github.io/portfolio-visual/">
-<meta property="og:title" content="Jon Serrano — AI implementation and automation">
-<meta property="og:description" content="I build AI workflows that solve problems before they cost you money, and I document them so your team can run them without me.">
-<meta property="og:image" content="https://jonbold11.github.io/portfolio-visual/media/share-jon.jpg">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="800">
-<meta property="og:image:alt" content="Jon Serrano">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jonbold11.github.io/portfolio-visual/media/share-jon.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#F2EEE5; --paper-2:#E9E3D6; --ink:#16181A; --ink-2:#45474A; --ink-3:#6B6A66;
-  --rule:#CFC7B6; --signal:#C4410C; --neutral:#827D74; --wash:#F6DCCB;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --serif:"Fraunces",Georgia,serif; --sans:"Public Sans",system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--sans);
-  background-image:radial-gradient(rgba(22,24,26,.035) 1px,transparent 1px);background-size:4px 4px}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{color:var(--signal)}
-.wrap{max-width:74rem;margin:0 auto;padding:0 1.5rem}
-.mono{font-family:var(--mono)}
-.label{font:500 .72rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2)}
-.fine{font:400 .7rem/1.5 var(--mono);color:var(--ink-3)}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111411"><title>Jonathan Serrano | AI implementation &amp; onboarding</title><meta name="description" content="Workflows people can run without me. Selected work in AI implementation, testing, and onboarding."><style>
+:root{color-scheme:dark;--bg:#111411;--panel:#1b211c;--ink:#f4efe3;--muted:#b9c4b8;--line:#414b42;--mint:#b2f6da;--forest:#5b9b60;--red:#ff515e;--black:#141a15;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}p,h1,h2,figure,blockquote{margin:0}a{color:var(--mint);text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:4px}[hidden]{display:none!important}.shell{width:min(72rem,calc(100% - 3rem));margin-inline:auto}.skip{position:absolute;left:1rem;top:0;transform:translateY(-130%);background:var(--mint);color:var(--black);padding:.6rem 1rem;z-index:3}.skip:focus{transform:none}
+.mast{min-height:5.1rem;display:flex;justify-content:space-between;align-items:center;gap:.7rem;border-bottom:1px solid var(--line)}.id{display:flex;align-items:center;gap:.72rem}.id img{width:2.85rem;height:2.85rem;object-fit:cover;border-radius:50%;display:block}.id strong,.id small{display:block}.id strong{font-weight:730}.id small{font-size:.86rem;color:var(--muted)}.button,.case,button{min-height:44px;display:inline-flex;align-items:center}.button,button{border:1px solid #778c7f;color:var(--ink);background:transparent;border-radius:99px;padding:.45rem .86rem;font:700 .86rem system-ui;white-space:nowrap;text-decoration:none;cursor:pointer}.button:hover,button:hover{background:#2b3930}
+.feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(1.6rem,5vw,4rem);padding-block:clamp(2rem,5vw,4rem)}.slug,.kicker,.tiny{font-size:.79rem;line-height:1.3;font-weight:740;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.slug{color:var(--mint)}h1{font:500 clamp(3.25rem,6.9vw,6.25rem)/.93 Georgia,serif;letter-spacing:-.065em;margin:.65rem 0 1rem}h1 em{font-weight:400;color:var(--mint);white-space:nowrap}.intro{color:var(--muted);max-width:30ch;font-size:1.06rem}.intro strong{color:var(--ink)}.case{font-size:.93rem;font-weight:725;margin-top:.44rem}
+.film{min-width:0;border:1px solid var(--line);background:#141a15;border-radius:.65rem;overflow:hidden}.frame{min-height:17.2rem;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 52%,#283c2f 0,transparent 70%),#161d18}.frame:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 29px,#d3fce509 29px 30px),repeating-linear-gradient(0deg,transparent 0 29px,#d3fce509 29px 30px);z-index:-1}.film figcaption{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.4rem .72rem;color:var(--muted);min-height:3.5rem;font-size:.82rem}.film button{font-size:.8rem}.poster,.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1rem,4vw,2.25rem)}.poster blockquote{font:500 clamp(1.8rem,4vw,3.15rem)/1.1 Georgia,serif;letter-spacing:-.045em;max-width:16ch;margin:.7rem 0;color:var(--ink)}.credit{font-size:.86rem;color:var(--muted)}.scene{opacity:0;visibility:hidden}.playing .scene{transition:opacity .2s ease,transform .35s ease}.playing .poster{visibility:hidden}.playing .scene.on{opacity:1;visibility:visible}.scene .kicker{margin-bottom:.7rem}.paper{background:var(--ink);color:#253329;box-shadow:0 .45rem 2rem #0007;border:1px solid #eae2ce;padding:.6rem;border-radius:.18rem;min-width:0}.paper span{font-size:.65rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em}.paper b{display:block;font-size:.91rem;line-height:1.08;margin:.24rem 0}.paper i{display:block;width:82%;height:.15rem;background:#adad9c;margin:.33rem 0}.paper i:last-child{width:53%}.single{width:46%;max-width:12rem;transform:rotate(-5deg);margin-left:10%}.single b{font:700 1.3rem/1.05 Georgia,serif}.fan{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.4rem .2rem}.fan .paper:nth-child(1){transform:rotate(-7deg)}.fan .paper:nth-child(3){transform:rotate(7deg)}.on .fan{animation:fan .42s ease-out both}@keyframes fan{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:none}}.cursor{display:inline-block;border-radius:0 .3rem .3rem .3rem;background:var(--mint);color:var(--black);font-size:.72rem;font-weight:800;padding:.18rem .4rem;position:absolute}.cursor.old{right:10%;bottom:10%;background:var(--ink)}.on .cursor.old{animation:leave .65s .65s ease-in forwards}@keyframes leave{to{transform:translate(4rem,1.5rem);opacity:0}}.canvas{position:relative;width:100%;min-height:7rem;border:1px solid #8caf99;border-radius:.35rem;padding:.75rem;color:var(--mint);display:flex;align-items:center;gap:.65rem}.canvas .tiny{position:absolute;left:.72rem;top:.6rem;font-size:.67rem}.node{padding:.3rem .6rem;border:1px solid #779886;border-radius:.25rem}.creator{right:7%;bottom:12%}
+.support{border-top:1px solid var(--line)}.story{padding-block:clamp(1.5rem,4vw,2.65rem);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(1rem,5vw,4rem)}.story h2{font:500 clamp(1.85rem,4vw,3.15rem)/1.04 Georgia,serif;letter-spacing:-.048em;margin:.4rem 0 .58rem}.story-text>p:not(.slug),.footer p{color:var(--muted)}.address{padding:clamp(.9rem,3vw,1.55rem);display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:.6rem;min-height:10.3rem}.address-input strong{font-size:1.45rem}.stamp{border:2px solid var(--red);color:var(--red);border-radius:.25rem;padding:.22rem .5rem;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;font-weight:800;text-decoration:line-through;transform:rotate(-6deg)}.address .correction{grid-column:1/-1;border-left:2px solid var(--mint);padding-left:.62rem}.correction b{display:block;color:var(--mint)}.playing .address .correction{visibility:hidden}.playing .address .stamp{visibility:hidden}.playing[data-step="1"] .stamp,.playing[data-step="2"] .stamp{visibility:visible}.playing[data-step="1"] .stamp{text-decoration:none}.playing[data-step="2"] .correction{visibility:visible}.proof{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:.55rem;background:var(--panel)}.proof>div{padding:1rem;display:flex;flex-direction:column;justify-content:center}.proof>div+div{border-left:1px solid var(--line)}.proof strong{font:500 clamp(2rem,4vw,3.5rem)/1 Georgia,serif;color:var(--mint);letter-spacing:-.055em}.proof b{color:var(--red)}.proof span{font-size:.83rem;color:var(--muted);margin-top:.25rem}.print{border:1px solid var(--line);border-radius:.55rem;background:var(--panel);padding:.45rem}.print svg{display:block;width:100%;height:auto;max-height:10.8rem}.print figcaption{text-align:center;color:var(--muted);font-size:.84rem;padding:0 .45rem .4rem}.footer{display:flex;justify-content:space-between;gap:1rem;padding-block:1.6rem;flex-wrap:wrap}.footer p{font-size:.86rem;max-width:37rem}.footer nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.footer nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}
+@media(max-width:750px){.shell{width:calc(100% - 1.5rem)}.feature,.story{grid-template-columns:1fr}.feature{padding-top:1.45rem;gap:.8rem}h1{max-width:12ch;font-size:clamp(3rem,11vw,5rem);margin:.52rem 0 .65rem}.intro{max-width:40ch;font-size:1rem}.frame{min-height:13.1rem}.frame.address{min-height:9rem}.mast{min-height:4.05rem}.mast .id img{width:2.4rem;height:2.4rem}.id small{font-size:.72rem}.mast .button{font-size:.78rem;padding-inline:.65rem}.film figcaption{font-size:.76rem}.story{gap:.7rem}.poster blockquote{font-size:clamp(1.7rem,7vw,2.5rem)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* hero */
-.hero-aside{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center}
-.hero-portrait{display:block;width:clamp(5.5rem,10vw,8rem);height:auto;border-radius:4px;border:1px solid var(--rule)}
-header{padding:3.5rem 0 2.2rem;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem;align-items:end;border-bottom:1px solid var(--ink)}
-.line{font:400 .78rem/1.6 var(--mono);color:var(--ink-2);margin:0 0 1.4rem}
-.line span{color:var(--signal)}
-h1{font:600 clamp(1.9rem,3.6vw,3rem)/1.06 var(--serif);font-variation-settings:"opsz" 144;letter-spacing:-.02em;margin:0}
-h1 em{font-style:normal;color:var(--signal)}
-.bridge{font:400 .95rem/1.6 var(--mono);margin:0;padding-left:1rem;border-left:2px solid var(--signal)}
-.evidence{margin-top:1.2rem;font:400 .76rem/2 var(--mono)}
-.evidence a{margin-right:1.1rem;text-decoration:none;border-bottom:1px solid var(--rule);white-space:nowrap}
-.evidence a::after{content:" ↗";color:var(--signal)}
+/* Motion is progressive enhancement; the stills carry the same story. */
+.s0.on .single{animation:draft-arrives .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes draft-arrives{from{opacity:0;transform:translateX(-16%) rotate(-9deg)}to{opacity:1;transform:rotate(-5deg)}}
+.on .fan{animation:none}
+.on .fan .paper{animation:version-arrives .65s both}
+.on .fan .paper:nth-child(2){animation-delay:.22s}
+.on .fan .paper:nth-child(3){animation-delay:.44s}
+@keyframes version-arrives{from{opacity:0;translate:0 1.3rem;scale:.86}to{opacity:1;translate:0;scale:1}}
+.on .cursor.old{animation-delay:1.65s}
+.s2.on .creator{animation:creator-arrives 1.1s both}
+.s2.on .node{animation:version-arrives .65s 1s both}
+@keyframes creator-arrives{from{translate:2.2rem 1rem;opacity:0}to{translate:0;opacity:1}}
+.quote-beat blockquote{font:500 clamp(1.7rem,4vw,3.15rem)/1.1 Georgia,serif;letter-spacing:-.045em;max-width:16ch;margin:.7rem 0;color:var(--ink)}
+.quote-beat.on blockquote{animation:version-arrives .55s both}
+.address .typed{display:inline-block;font-family:ui-monospace,monospace;overflow:hidden;vertical-align:bottom}
+.address .stamp{position:relative;text-decoration:none;isolation:isolate;white-space:nowrap}
+.address .stamp::after{content:"";position:absolute;top:50%;left:7%;right:7%;height:2px;background:currentColor;transform-origin:left}
+.address-status{grid-column:1/-1;color:var(--red);font-weight:750;font-size:.84rem}
+.playing .address .stamp,.playing .address .correction,.playing .address-status{opacity:0;visibility:hidden}
+.playing[data-step="0"] .typed{animation:type-queens 1.05s .23s steps(6,end) both}
+@keyframes type-queens{from{width:0}to{width:6ch}}
+.playing[data-step="1"] .address .stamp,.playing[data-step="2"] .address .stamp,.playing[data-step="3"] .address .stamp{opacity:1;visibility:visible;text-decoration:none}
+.playing[data-step="1"] .stamp{animation:stamp-hit .45s cubic-bezier(.18,.7,.34,1.25) both}
+@keyframes stamp-hit{from{opacity:0;scale:1.42}to{opacity:1;scale:1}}
+.playing[data-step="1"] .stamp::after{transform:scaleX(0)}
+.playing[data-step="2"] .stamp::after{animation:cross-out .45s ease-out both}
+@keyframes cross-out{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.playing[data-step="2"] .address-status,.playing[data-step="3"] .address-status{opacity:1;visibility:visible}
+.playing[data-step="2"] .address-status{animation:version-arrives .45s .15s both}
+.playing[data-step="3"] .address .correction{opacity:1;visibility:visible;animation:version-arrives .55s both}
+.caller-reply{grid-column:1/-1;justify-self:end;border:1px solid #719785;background:#21372a;border-radius:.55rem .55rem 0 .55rem;padding:.45rem .65rem;max-width:100%}
+.caller-reply b{display:block;color:var(--ink);font-size:.93rem}
+.playing .caller-reply{visibility:hidden;opacity:0}
+.playing[data-step="4"] .caller-reply{visibility:visible;opacity:1;animation:version-arrives .6s both}
+.playing[data-step="4"] .address .stamp,.playing[data-step="4"] .address-status,.playing[data-step="4"] .address .correction{visibility:visible;opacity:1}
+.frame.address{min-height:15rem}
+.token-graph{margin:0;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);padding:.95rem}
+.token-graph figcaption strong{display:block;font:500 clamp(1.65rem,3.2vw,2.45rem)/1.1 Georgia,serif;color:var(--mint)}
+.token-graph figcaption span,.token-graph p{font-size:.84rem;color:var(--muted)}
+.token-graph p{margin:0}
+.token-graph svg{width:100%;height:auto;display:block;margin:.55rem 0 .3rem}
+.token-graph svg text{fill:var(--ink);font:12px system-ui;text-anchor:middle}
+.graph-grid{stroke:#788879;stroke-opacity:.55;stroke-dasharray:3 5}
+.graph-line{stroke:var(--mint);stroke-width:2.5;fill:none}
+.token-graph svg circle{fill:var(--mint);stroke:var(--black);stroke-width:2}
+.print-film{min-height:14rem}
+.art-def{position:absolute}
+.bubble{display:block;padding:.3rem .55rem;margin:.17rem 0;border:1px solid #638677;border-radius:0 .45rem .45rem .45rem;background:#22372b;color:var(--ink);font-size:.88rem}
+.bubble b{color:var(--mint);margin-right:.42rem}
+.chat-scene.on .bubble{animation:version-arrives .5s both}
+.chat-scene.on .bubble:nth-of-type(2){animation-delay:.6s}
+.chat-scene.on .bubble:nth-of-type(3){animation-delay:1.2s}
+.merge{width:100%;height:7.5rem;display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:.25rem}
+.merge span{grid-column:1;justify-self:start;border:1px solid #6b8d7f;padding:.22rem .45rem;border-radius:1rem;font-size:.8rem}
+.merge svg{grid-column:2;grid-row:1/4;justify-self:center;width:6.5rem;max-width:100%;filter:drop-shadow(0 0 .7rem #aafbcd59)}
+.merge-scene.on .merge span{animation:merge-idea .95s .45s both}
+.merge-scene.on .merge span:nth-child(2){animation-delay:.65s}
+.merge-scene.on .merge span:nth-child(3){animation-delay:.85s}
+.merge-scene.on .merge svg{animation:version-arrives .8s 1.35s both}
+@keyframes merge-idea{0%,30%{opacity:1;transform:none}to{opacity:0;transform:translateX(clamp(2rem,9vw,6rem)) scale(.45)}}
+.print-placement svg{width:100%;height:8rem}
+.shirt{fill:#1b3026;stroke:#a2beaa;stroke-width:1.5}
+.placement-box{fill:none;stroke:var(--mint);stroke-dasharray:3 4}
+.print-placement.on .artwork-drop{animation:place-artwork .85s .6s both}
+@keyframes place-artwork{from{opacity:0;transform:translate(45px,-12px)}to{opacity:1;transform:none}}
+.print-steps{display:flex;justify-content:space-between;align-items:center;gap:.4rem;width:100%;padding-top:1rem}
+.print-steps div{text-align:center;min-width:0}
+.print-steps b,.print-steps span{display:block}
+.print-steps b{font-size:.9rem}.print-steps span{font-size:.76rem;color:var(--muted)}
+.print-steps i{font-style:normal;color:var(--mint)}
+.print-steps svg{width:2.35rem;height:2.35rem;display:block;margin:.3rem auto 0}
+.token-story .graph-line{stroke:#98b6a5;stroke-width:2.4}
+.token-story .quality-turn{fill:none;stroke:var(--mint);stroke-width:3}
+.token-story svg .graph-reject{fill:var(--red)}
+.token-story svg .graph-risk{fill:var(--red);font-weight:700}
+.token-story svg .graph-result{fill:var(--mint);font-weight:800}
+.token-story p b{color:var(--ink)}
+.try-on-group{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.try-on-group div{display:flex;min-width:0;flex-direction:column;align-items:center;gap:.08rem}
+.try-on-group svg{width:min(100%,4.5rem);height:auto;display:block}
+.try-on-group b{font-size:.8rem;color:var(--ink)}
+.avatar-1{color:#e89ac3}.avatar-2{color:#ffda94}.avatar-3{color:#a8d8fa}
+.try-on-note{margin-top:.35rem;color:var(--muted);font-size:.8rem}
+.try-on.on .try-on-group div{animation:version-arrives .55s both}
+.try-on.on .try-on-group div:nth-child(2){animation-delay:.23s}
+.try-on.on .try-on-group div:nth-child(3){animation-delay:.46s}
+.token-story .graph-target{fill:none;stroke:#ebcf96;stroke-width:1.25;stroke-dasharray:2 4}
+.token-story svg .target-label{fill:#ebcf96;text-anchor:start;font-weight:700}
+.token-lower{display:grid;gap:.5rem}
+.token-lower button{justify-self:start;font-size:.84rem}
+.token-story .token-caption{display:none}
+.token-story.playing .decision{display:none}
+.token-story.playing[data-step="0"] .tc0,.token-story.playing[data-step="1"] .tc1,.token-story.playing[data-step="2"] .tc2,.token-story.playing[data-step="3"] .tc3{display:block;animation:token-fade .4s both}
+.token-copy{min-height:2.7em}
+.token-story.playing[data-step="0"] :is(.beat-1,.beat-2,.beat-3),.token-story.playing[data-step="1"] :is(.beat-2,.beat-3),.token-story.playing[data-step="2"] .beat-3{opacity:0}
+.token-story.playing[data-step="1"] .beat-1 .token-segment,.token-story.playing[data-step="2"] .beat-2 .token-segment,.token-story.playing[data-step="3"] .beat-3 .token-segment{animation:token-draw .65s ease-out both}
+.token-story.playing[data-step="0"] .beat-0,.token-story.playing[data-step="1"] .beat-1 :is(circle,text),.token-story.playing[data-step="2"] .beat-2 :is(circle,text),.token-story.playing[data-step="3"] .beat-3 :is(circle,text){animation:token-fade .38s .28s both}
+@keyframes token-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes token-fade{from{opacity:0}to{opacity:1}}
+/* Hold the chart's layout while its captions change, so visibility stays stable. */
+.token-copy{position:relative}
+.token-story.playing .decision{display:block;visibility:hidden}
+.token-story.playing .token-caption{position:absolute;inset:0}
+.token-lower{grid-template-rows:auto minmax(2.75rem,auto)}
 
-/* board */
-.board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--ink)}
-.panel{padding:2rem 2rem 1.8rem 0}
-.panel + .panel{padding-left:2rem;padding-right:0;border-left:1px solid var(--rule)}
-.panel h2{font:800 1.45rem/1.15 var(--serif);letter-spacing:-.01em;margin:.3rem 0 1.2rem}
+/* Forest identifies the case studies; mint remains for links and interaction. */
+.feature .slug,.story-text .slug,#headline em{color:var(--forest)}
+.address .stamp,.address .address-status{background:#161d18}
+.address .address-status{justify-self:start;padding:.1rem .28rem;border-radius:.18rem}
 
-/* climb chart */
-.chart{position:relative}
-.chart svg{display:block;width:100%;height:auto;overflow:visible}
-.chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font:400 .74rem/1.45 var(--mono);padding:.5rem .65rem;border-radius:3px;max-width:15rem;opacity:0;transition:opacity .12s}
-.chart .tip.on{opacity:1}
-details.tbl{margin-top:.5rem}
-details.tbl summary{font:500 .7rem/1 var(--mono);cursor:pointer;color:var(--ink-2)}
-details.tbl table{border-collapse:collapse;width:100%;margin-top:.5rem;font-size:.8rem}
-details.tbl td,details.tbl th{text-align:left;font-weight:400;padding:.25rem .4rem;border-bottom:1px solid var(--rule)}
+/* ---- additions (visual-d) ---- */
+.radios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;width:100%}
+.radio{background:var(--ink);color:#253329;border-radius:.2rem;padding:.5rem .35rem;font-size:.66rem;font-weight:750;text-transform:uppercase;letter-spacing:.06em;text-align:center;box-shadow:0 .35rem 1.2rem #0006}
+.radio b{display:block;font-size:.9rem;letter-spacing:0;text-transform:none;margin-top:.15rem;color:#2f6b3a}
+.radios.dim .radio{opacity:.55}.radios.dim .radio b{color:#8a5a5a}
+.on .radios .radio{animation:version-arrives .5s both}.on .radios .radio:nth-child(2){animation-delay:.15s}.on .radios .radio:nth-child(3){animation-delay:.3s}.on .radios .radio:nth-child(4){animation-delay:.45s}
+.on .radios.dim .radio{animation:none}
+.xtags{display:grid;gap:.4rem;margin:1rem 0 .3rem}
+.xtags details{border:1px solid var(--line);border-radius:.45rem;background:var(--panel)}
+.xtags summary{list-style:none;min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.5rem;align-items:center;padding:.45rem .75rem;cursor:pointer;font-size:.88rem}
+.xtags summary::-webkit-details-marker{display:none}
+.xtags summary span{color:var(--muted)}.xtags summary i{font-style:normal;color:var(--forest)}.xtags summary b{color:var(--ink)}
+.xtags details[open] summary b{color:var(--mint)}
+.xtags p{padding:0 .75rem .75rem;color:var(--muted);font-size:.86rem}
+.bubble.guide b{color:#ebcf96}
+.cal{background:var(--ink);color:#253329;border-radius:.25rem;padding:.7rem .9rem;min-width:12rem;box-shadow:0 .45rem 2rem #0007}
+.cal span{display:block;font-size:.68rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em}.cal b{font-size:1.05rem}
+.flag{margin-top:.8rem;border:2px solid var(--red);color:var(--red);border-radius:.25rem;padding:.22rem .5rem;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;font-weight:800;transform:rotate(-4deg)}
+.s1.on .flag{animation:stamp-hit .45s .5s cubic-bezier(.18,.7,.34,1.25) both}
+.rule{width:min(80%,17rem);max-width:none}.rule b{font:700 1.05rem/1.2 Georgia,serif}
+.story-text strong{color:var(--ink)}
+.note{margin-top:.5rem;font-size:.9rem}
+.case-row{display:flex;flex-wrap:wrap;gap:0 1.1rem}
+.real{display:flex;flex-direction:column}.real video{display:block;width:100%;height:auto;background:#000}
+.real figcaption{flex-wrap:wrap}
+.steps4{list-style:none;padding:0;margin:.9rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.4rem;counter-reset:st}
+.steps4 li{counter-increment:st;border:1px solid var(--line);border-radius:99px;padding:.25rem .7rem;font-size:.84rem;color:var(--muted)}
+.steps4 li::before{content:counter(st) " ";color:var(--mint);font-weight:800}
+.path-map{margin:0;border:1px solid var(--line);border-radius:.55rem;background:var(--panel);padding:.9rem}
+.path-map svg{display:block;width:100%;height:auto}
+.path-map .axis{stroke:var(--line);stroke-width:1.5}
+.path-map .yrs text{fill:var(--muted);font:600 9px system-ui}
+.path-map .svc{fill:#5b9b60}.path-map .egg{fill:#ebcf96}.path-map .ai{fill:var(--mint)}.path-map .now{stroke:var(--black);stroke-width:2}
+.path-map .lbl{fill:var(--ink);font:700 10.5px system-ui}.path-map .sm{font-size:9.5px}
+.footer .phone{white-space:nowrap}
+/* the kit's floating Book a call is replaced by the page's own buttons */
 
-/* translation table */
-.xlate{width:100%;border-collapse:collapse}
-.xlate th{font:500 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);text-align:left;padding:0 0 .7rem;font-weight:500}
-.xrow{border-top:1px solid var(--rule)}
-.xrow summary{list-style:none;display:grid;grid-template-columns:1fr 1.4rem 1fr;gap:.6rem;align-items:baseline;padding:.75rem 0;cursor:pointer}
-.xrow summary::-webkit-details-marker{display:none}
-.xrow .army{color:var(--ink-2);font-size:.92rem}
-.xrow .arrow{color:var(--signal);font-family:var(--mono)}
-.xrow .ai{font-weight:600;font-size:.95rem}
-.xrow .ai::after{content:" +";font:500 .8rem var(--mono);color:var(--signal)}
-.xrow[open] .ai::after{content:" −"}
-.xrow p{margin:0 0 .9rem;font-size:.86rem;color:var(--ink-2);padding-left:.9rem;border-left:2px solid var(--wash)}
-.xhead{display:grid;grid-template-columns:1fr 1.4rem 1fr;gap:.6rem;font:500 .7rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);padding-bottom:.7rem}
-
-/* the guide on this page */
-.guide{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;padding:2rem 0;border-bottom:1px solid var(--ink);align-items:center}
-.guide h2{font:800 1.45rem/1.15 var(--serif);margin:.3rem 0 .4rem}
-.guide .lede2{font-size:1.05rem;margin:0}
-.guide .bridge{margin:0 0 1.2rem}
-.guide .bridge b{font-weight:500;color:var(--signal)}
-@media (max-width:900px){.guide{grid-template-columns:1fr;gap:1.2rem}}
-/* built for real people */
-.built{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;padding:2rem 0;border-bottom:1px solid var(--ink);align-items:center}
-.built video{display:block;width:100%;height:auto;border-radius:3px;background:#111}
-.built h2{font:800 1.45rem/1.15 var(--serif);margin:.3rem 0 .4rem}
-.built .lede2{font-size:1.05rem;margin:0 0 1.2rem}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 1.2rem;display:grid;gap:.45rem}
-.steps li{counter-increment:s;font-size:.92rem}
-.steps li::before{content:counter(s,decimal-leading-zero) "  ";font:500 .72rem var(--mono);color:var(--signal)}
-.more summary{list-style:none;cursor:pointer;display:inline-block;font:500 .75rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--signal);padding-bottom:.2rem;margin-bottom:1rem}
-.more summary::-webkit-details-marker{display:none}
-.more summary::after{content:" +";color:var(--signal)}
-.more[open] summary::after{content:" −"}
-@media (max-width:900px){.built{grid-template-columns:1fr;gap:1.2rem}}
-/* handoff testimonial */
-.said{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.5rem;padding:2.2rem 0;border-bottom:1px solid var(--ink);align-items:center}
-.said h2{font:800 1.45rem/1.15 var(--serif);margin:.3rem 0 .8rem}
-.said .lede2{font-size:1.05rem;margin:0 0 1rem}
-.said figure{margin:0;position:relative;padding:1.6rem 1.8rem 1.4rem 2rem;background:rgba(246,220,203,.45);border-left:3px solid var(--signal);border-radius:0 3px 3px 0}
-.said figure::before{content:"\201C";position:absolute;top:-.6rem;left:.9rem;font:800 4.2rem/1 var(--serif);color:var(--signal)}
-.said blockquote{margin:0;font:600 1.12rem/1.5 var(--serif);font-variation-settings:"opsz" 30}
-.said blockquote mark{background:linear-gradient(transparent 62%,rgba(196,65,12,.22) 62%);color:inherit}
-.said figcaption{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem}
-.said figcaption img{width:3.2rem;height:3.2rem;border-radius:50%;object-fit:cover;border:2px solid var(--paper)}
-.said figcaption b{display:block;font:600 .95rem/1.2 var(--sans)}
-.said figcaption span{display:block;margin-top:.2rem;font:400 .74rem/1.4 var(--mono);color:var(--ink-2)}
-@media (max-width:900px){.said{grid-template-columns:1fr;gap:1.4rem}.said figure{padding:1.5rem 1.2rem 1.2rem 1.5rem}.said blockquote{font-size:1.05rem}}
-/* timeline: year ruler, deployments as brackets, recovery as a background band */
-.timeline{padding:2rem 0 1.6rem;border-bottom:1px solid var(--ink)}
-.timeline h2{font:800 1.45rem/1.15 var(--serif);margin:.3rem 0 0}
-.e2x{max-width:40rem}
-.e2x .ruler{position:relative;height:2px;background:var(--ink);margin:3.8rem 0 0;z-index:2}
-.e2x .tick{position:absolute;top:-5px;height:12px;border-left:2px solid var(--ink)}
-.e2x .tick span{position:absolute;top:16px;left:50%;transform:translateX(-50%);font:500 .7rem var(--mono);color:var(--ink-3)}
-.e2x .br{position:absolute;bottom:10px;height:10px;border:2px solid var(--ink);border-bottom:0;z-index:2}
-.e2x .br span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:600 .74rem/1.15 var(--sans);white-space:nowrap}
-.e2x .br.ai{border-color:var(--signal)} .e2x .br.ai span{color:var(--signal)}
-.e2x .band{position:absolute;bottom:-1px;height:42px;background:repeating-linear-gradient(135deg,rgba(130,125,116,.10) 0 5px,rgba(130,125,116,.24) 5px 10px);border-left:1px dashed var(--neutral);border-right:1px dashed var(--neutral);z-index:1}
-.e2x .band.recovery{height:48px}
-.e2x .band.projects{height:22px;background:rgba(196,65,12,.16);border-left:2px solid rgba(196,65,12,.55);border-right:0;z-index:2}
-.e2x .band.projects span{top:3px;color:var(--ink)}
-.e2x .pt{position:absolute;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--signal);border:2px solid var(--paper,#f4efe6);transform:translateX(-50%);z-index:4}
-.e2x .band span{position:absolute;top:1px;left:50%;transform:translateX(-50%);font:600 .74rem var(--sans);color:var(--ink-2);white-space:nowrap}
-.e2x .legend{display:grid;gap:.5rem;font-size:.88rem;margin-top:2.6rem}
-.e2x .legend .yr{font:500 .75rem var(--mono);color:var(--ink-3)}
-.e2x .legend .ai b,.e2x .legend .ai .yr{color:var(--signal)}
-.gapline{margin:2rem 0 0;font:600 1.05rem/1.4 var(--serif);max-width:40rem}
-.gapline span{background:linear-gradient(transparent 60%,var(--wash) 60%)}
-
-footer{padding:1.6rem 0 3rem;display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;align-items:baseline;justify-content:space-between}
-.deeper{font:500 .95rem/1 var(--mono)}
-.deeper a{text-decoration:none;border-bottom:2px solid var(--signal);padding-bottom:.2rem}
-.contact{font:400 .85rem/1 var(--mono)}
-.contact a{margin-left:1.2rem}
-
-@media (max-width:900px){
-  header{grid-template-columns:1fr;gap:1.6rem;padding-top:2.5rem}
-  .board{grid-template-columns:1fr}
-  .panel,.panel + .panel{padding:1.8rem 0;border-left:0}
-  .panel + .panel{border-top:1px solid var(--rule)}
-  .contact a{margin:0 1.2rem 0 0}
-  .contact .avail{display:block;margin-bottom:.8rem}
-}
+/* guide dock: the transform makes this box the containing block for the widget's fixed-position UI,
+   so the sphere and its label always move together */
+.guide-dock{position:fixed;right:12px;bottom:12px;z-index:9999;width:88px;height:96px;transform:translateZ(0)}
+.guide-orb{position:absolute;inset:0}
+.guide-dock.free{transform:none;width:auto;height:auto;right:auto;bottom:auto}.guide-dock.free .guide-label{display:none}
+.guide-label{position:absolute;left:32px;bottom:0;transform:translateX(-50%);white-space:nowrap;min-height:0;padding:.18rem .55rem;border:1px solid #778c7f;border-radius:99px;background:var(--bg);color:var(--ink);font:700 .72rem/1.2 system-ui;cursor:pointer}
+.concierge-book{display:none!important}
+.footer{padding-bottom:7rem}
+/* Final homepage refinements */
+.mast-location{margin-top:.12rem}
+.token-links .token-primary{font-weight:750}
+.token-links .case:not(.token-primary){font-size:.82rem;color:var(--muted)}
+.token-links .case:not(.token-primary):hover,.token-links .case:not(.token-primary):focus-visible{color:var(--accent)}
+.guide-label{left:auto;right:0;transform:none;min-height:28px}
+/* Original timeline structure: calendar ruler, service brackets and overlapping bands. */
+.original-ruler{padding:1.05rem;min-width:0;width:100%}
+.path-ruler{position:relative;height:7.1rem;margin:0 .35rem}
+.path-axis{position:absolute;left:0;right:0;top:4.7rem;height:2px;background:#9bb2a4;z-index:2}
+.path-service{position:absolute;left:var(--x);top:2.8rem;width:var(--w);height:.65rem;border:1px solid #80b68a;border-bottom:0;color:var(--ink);font-size:0}
+.path-service::before{position:absolute;bottom:.85rem;left:50%;transform:translateX(-50%);font:700 .7rem/1 system-ui;white-space:nowrap}
+.path-service:nth-of-type(1)::before{content:"Iraq"}
+.path-service:nth-of-type(2)::before{content:"Kuwait"}
+.path-band{position:absolute;right:4%;display:flex;white-space:nowrap;font:700 .71rem/1.1 system-ui}
+.path-recovery{top:1.25rem;left:34%;height:3.45rem;justify-content:flex-end;padding:.37rem .45rem;background:repeating-linear-gradient(135deg,#22302a 0 5px,#2d3d33 5px 10px);border:1px dashed #759182;border-bottom:0;color:var(--ink)}
+.path-work{top:3.1rem;left:56%;height:1.58rem;padding:.18rem .3rem;align-items:center;background:#335f47;border:1px solid #699678;color:#edf6ee;overflow:hidden}
+.path-dot{position:absolute;left:var(--x);top:4.43rem;width:.58rem;height:.58rem;transform:translateX(-50%);border:1px solid var(--panel);border-radius:50%;background:var(--mint);z-index:3}
+.path-year{position:absolute;left:var(--x);top:4.72rem;transform:translateX(-50%);display:grid;justify-items:center;gap:.3rem;font:650 .7rem/1.2 system-ui;color:var(--muted)}
+.path-year::before{content:"";width:1px;height:.42rem;background:#9bb2a4}
+.path-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .75rem;margin:.05rem 0 0;padding:0;list-style:none}
+.path-legend li{display:flex;align-items:baseline;gap:.35rem;flex-wrap:wrap;font:.72rem/1.25 system-ui}
+.path-legend span{color:var(--muted);font-variant-numeric:tabular-nums}
+.path-legend .path-milestone strong{color:var(--mint)}
+@media(max-width:360px){.original-ruler{padding:.8rem}.path-work{font-size:.64rem}.path-legend{gap:.45rem .35rem}}
+/* Radio handoff: fixed frame, one desk and radio across three shots. */
+.radio-handoff .frame{min-height:0;aspect-ratio:1.88;position:relative}
+.radio-handoff .radio-shot{position:absolute;inset:0;padding:0;display:grid;place-items:center}
+.radio-handoff .radio-set-svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+.radio-handoff .radio-defs{position:absolute;width:0;height:0;overflow:hidden}
+.radio-handoff .radio-stage{position:absolute;left:.65rem;bottom:.55rem;padding:.23rem .5rem;background:#101713ed;color:#fff;border:1px solid #829386;border-radius:.18rem;font:650 clamp(.66rem,1.5vw,.85rem)/1.2 system-ui}
+.radio-readable{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 <!-- concierge:head --><script src="/portfolio/concierge/page-scope.js"></script><!-- /concierge:head -->
 </head>
 <body>
-<main class="wrap">
-
-<header>
-  <div>
-    <p class="line">jon_serrano <span>//</span> ai implementation &amp; automation <span>//</span> army veteran <span>//</span> remote <span>//</span> en · es</p>
-    <h1>I build AI workflows that solve problems <em>before they cost you money</em>, and I document them so your team can run them without me.</h1>
-  </div>
-  <div class="hero-aside">
-    <img class="hero-portrait" src="media/jon-studio-portrait.jpg" alt="Studio portrait of Jonathan Serrano" width="900" height="900" decoding="async">
-    <div>
-      <p class="bridge">My AI bill ran away from me. I built the fix so yours doesn't.</p>
-      <p class="evidence"><a href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html">evaluation</a><a href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html#code">code excerpts</a><a href="https://jonbold11.github.io/portfolio/evidence/how-i-work.html">my SOPs</a></p>
-    </div>
-  </div>
-</header>
-
-<section class="board">
-  <div class="panel" id="token-tracker">
-    <p class="label">Token Tracker · Nov 2026</p>
-    <h2>40% fewer AI tokens, with quality held.</h2>
-    <div class="chart" id="climb">
-      <svg viewBox="0 0 560 300" role="img" aria-labelledby="climbDesc"><desc id="climbDesc">Savings against a plain AI session at each attempt: first method 8.3 percent, missed the 50 percent goal; improved context 24.0 percent; lean setup 51.2 percent but thinner tests; today's setup 40.7 percent with quality restored.</desc></svg>
-      <div class="tip" role="status"></div>
-    </div>
-    <p class="fine">Tokens, not dollars · 3 real test-writing tasks · today's figure is the average of 2 runs · most of the gain comes from the model's effort setting · every result passed the same test</p>
-    <details class="tbl"><summary>View as a table</summary>
-      <table><tr><th>Attempt</th><th>Fewer tokens than a plain session</th></tr>
-      <tr><td>First method</td><td>8.3% (missed the 50% goal)</td></tr>
-      <tr><td>Improved context</td><td>24.0%</td></tr>
-      <tr><td>Lean setup</td><td>51.2% (thinner tests)</td></tr>
-      <tr><td>Today's setup</td><td>40.7% (quality restored)</td></tr></table>
-    </details>
-  </div>
-
-  <div class="panel" id="army">
-    <p class="label">Where the habits come from</p>
-    <h2>What the Army taught me, applied to AI.</h2>
-    <div class="xhead"><span>In the Army</span><span></span><span>With AI</span></div>
-    <details class="xrow"><summary><span class="army">Asked sheikhs what to build</span><span class="arrow">→</span><span class="ai">Requirements before code</span></summary>
-      <p>Iraq, 2004–05. My assessments with local leaders became building plans, including a rebuilt courthouse in Baghdad.</p></details>
-    <details class="xrow"><summary><span class="army">Trained a backup radio operator</span><span class="arrow">→</span><span class="ai">No single point of failure</span></summary>
-      <p>Iraq, 2004–05. The unit's only radio operator, I got a cleared backup authorized and trained so encryption never depended on me alone.</p></details>
-    <details class="xrow"><summary><span class="army">Tracked trucks with RFID</span><span class="arrow">→</span><span class="ai">Tracking AI usage</span></summary>
-      <p>Kuwait, 2010–11. As a sergeant I led an eight-person section running the systems that tracked our trucks during the drawdown.</p></details>
-    <details class="xrow"><summary><span class="army">No SIPRNet card without clearance</span><span class="arrow">→</span><span class="ai">Least privilege for AI</span></summary>
-      <p>Kuwait, 2010–11. I issued classified-network access only after clearance. My AI runs in a throwaway copy and can run only its task's check.</p></details>
-    <details class="xrow"><summary><span class="army">Briefed a battalion commander</span><span class="arrow">→</span><span class="ai">Talks to executives</span></summary>
-      <p>Before I'd made sergeant. Then years in customer-facing work: I explain systems to the engineer and the executive alike.</p></details>
-  </div>
+<a class="skip" href="#main">Skip to work</a>
+<header class="shell mast"><div class="id"><img src="media/jon-studio-portrait.jpg" alt="" width="800" height="800"><div><strong>Jonathan Serrano</strong><small>AI implementation &amp; onboarding</small><small class="mast-location">Queens, NY · Fully remote</small></div></div><a class="button outline" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener">Book a call</a></header>
+<main class="shell" id="main">
+<section class="feature" id="handoff" aria-labelledby="headline">
+<div class="lead"><p class="slug">The Make handoff</p><h1 id="headline">She ran it for months <em>without me.</em></h1><p class="intro">I built the publishing workflow. I taught her to run it. She reported using it for <strong>7–8 months.</strong></p><a class="case" href="https://jonbold11.github.io/portfolio/#delivered">Read the Make case study</a></div>
+<figure class="film" data-film="handoff" aria-labelledby="make-caption"><div class="frame">
+<div class="scene s0" aria-hidden="true"><div class="kicker">One draft</div><div class="paper single"><span>Draft post</span><b>New work.<br>Same story.</b><i></i><i></i><i></i></div></div>
+<div class="scene s1" aria-hidden="true"><div class="kicker">Make adapts the post</div><div class="fan"><div class="paper"><span>Version</span><b>Short cut</b><i></i><i></i></div><div class="paper"><span>Version</span><b>Caption</b><i></i><i></i></div><div class="paper"><span>Version</span><b>Long cut</b><i></i><i></i></div></div><div class="cursor old">Jon</div></div>
+<div class="scene s2" aria-hidden="true"><div class="kicker">She runs it herself</div><div class="canvas"><div class="tiny">Creator’s canvas</div><span>＋</span><span class="node">New idea</span><div class="cursor creator">Creator</div></div></div>
+<div class="scene s3 quote-beat" aria-hidden="true"><div class="kicker">After the handoff</div><blockquote>“He taught me how to use AI on my own.”</blockquote><span class="credit">P. Pointer, workflow user</span></div><div class="poster"><div class="kicker">After the handoff</div><blockquote>“He taught me how to use AI on my own.”</blockquote><span class="credit">P. Pointer, workflow user</span></div>
+</div><figcaption id="make-caption"><span>Illustrated reenactment <span aria-hidden="true">·</span> Silent</span><button type="button" data-play hidden>Play handoff</button></figcaption></figure>
 </section>
+<section class="support" aria-label="More selected work">
+<article class="story" id="token-tracker"><div class="story-text"><p class="slug">Token Tracker · Small evaluation</p><h2>I didn’t keep the leanest setup.</h2><p>The tests passed, but missed important cases. I changed the default.</p><p class="note">Most of the saving came from one model setting; my method added about 13% on top.</p><p class="case-row token-links"><a class="case token-primary" href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html">See what the checks missed</a><a class="case" href="https://jonbold11.github.io/portfolio/evidence/token-tracker.html#code">Code excerpts</a><a class="case" href="https://jonbold11.github.io/portfolio/evidence/how-i-work.html">My SOPs</a></p></div><figure class="token-graph token-story" data-film="token">
+<figcaption><strong>The lowest-token setup lost.</strong><span>Token reduction vs. baseline · four configurations</span></figcaption>
+<svg viewBox="0 0 360 148" role="img" aria-labelledby="graph-title"><title id="graph-title">The first two configurations missed the 50% token reduction target. The lean build crossed it but its tests passed while missing important cases. After adding coverage rules, Jon chose a default that used about 40% fewer tokens than baseline.</title>
+<path class="graph-grid" d="M15 59H345 M15 85H345 M15 111H345"/>
+<path class="graph-target" d="M15 36H345"/><text class="target-label" x="15" y="28">50% target</text>
+<g class="token-beat beat-0"><circle cx="37" cy="103" r="4"/><text x="37" y="134">First pass</text></g>
+<g class="token-beat beat-1"><path pathLength="1" class="graph-line token-segment" d="M37 103L127 78"/><circle cx="127" cy="78" r="4"/><text x="127" y="134">Better context</text></g>
+<g class="token-beat beat-2"><path pathLength="1" class="graph-line token-segment" d="M127 78L220 34"/><circle class="graph-reject" cx="220" cy="34" r="6"/><text class="graph-risk" x="220" y="19">Missed cases</text><text x="220" y="134">Lean build</text></g>
+<g class="token-beat beat-3"><path pathLength="1" class="quality-turn token-segment" d="M220 34L319 51"/><circle cx="319" cy="51" r="6"/><text class="graph-result" x="319" y="73">~40%</text><text x="315" y="134">New default</text></g>
+</svg>
+<div class="token-lower"><div class="token-copy"><p class="decision"><b>The call:</b> I added coverage rules and made that setup the default. It used about 40% fewer tokens than baseline.</p>
+<p class="token-caption tc0" aria-hidden="true"><b>First pass:</b> Missed the target.</p>
+<p class="token-caption tc1" aria-hidden="true"><b>Better context:</b> Closer, but still short.</p>
+<p class="token-caption tc2" aria-hidden="true"><b>Lean build:</b> Hit the target. The tests passed, but blind review found missed cases.</p>
+<p class="token-caption tc3" aria-hidden="true"><b>New default:</b> Added coverage rules. Kept about 40% fewer tokens.</p></div>
+<button type="button" data-play hidden>Play the decision</button></div>
+</figure></article>
+<article class="story" id="receptionist"><div class="story-text"><p class="slug">Voice receptionist prototype</p><h2>“Queens” isn’t a street address.</h2><p>The agent accepted it as complete. I specified the follow-up.</p></div>
+<figure class="film small" data-film="address" aria-labelledby="address-caption"><div class="frame address">
+<div class="address-input"><div class="tiny">Caller’s answer</div><strong><span class="typed">Queens</span></strong></div>
+<div class="stamp" aria-hidden="true">Marked complete</div><div class="address-status" aria-hidden="true">Street address missing</div>
+<div class="correction"><span class="tiny">Follow-up I specified</span><b>“What’s the street address?”</b></div><div class="caller-reply"><span class="tiny">Caller · fictional example</span><b>“123 Example Lane, Queens, New York.”</b></div>
+</div><figcaption id="address-caption"><span>Prototype test · illustrative follow-up</span><button type="button" data-play hidden>Play address check</button></figcaption></figure></article>
+<article class="story" id="pixtokai"><div class="story-text"><p class="slug">PixTokAi · 2024 prototype</p><h2>From artwork to print placement.</h2><p>Two Printify API requests through Firebase.</p><a class="case" href="https://jonbold11.github.io/portfolio/#pixtokai">See the REST and JSON flow</a></div><figure class="film small" data-film="print" aria-labelledby="print-caption"><div class="frame print-film">
+<svg class="art-def" aria-hidden="true" width="0" height="0"><defs><symbol id="moon-kite" viewBox="0 0 84 84"><rect width="84" height="84" rx="6" fill="#12132b"/><path d="M49 11a22 22 0 1 0 19 33A23 23 0 0 1 49 11Z" fill="#ffda94"/><path d="m39 25 22 21-22 22-20-22Z" fill="#21204e" stroke="#ece1ff" stroke-width="2.2"/><path d="m39 25 22 21H39Z" fill="#e89ac3"/><path d="M39 46h22L39 68Z" fill="#8258c8"/><path d="M19 46h20v22Z" fill="#6adac7"/><path d="M39 68q15 3 6 13" stroke="#e89ac3" stroke-width="2" fill="none"/><circle cx="16" cy="19" r="2" fill="#6adac7"/><circle cx="70" cy="60" r="2" fill="#ffda94"/></symbol></defs></svg>
+<div class="scene s0 chat-scene" aria-hidden="true"><div class="kicker">Group chat · sample brief</div><span class="bubble"><b>Maya</b> A kite at midnight.</span><span class="bubble"><b>Sam</b> Give it a crescent moon.</span><span class="bubble"><b>Lee</b> Mint and plum, on a dark tee.</span></div>
+<div class="scene s1 merge-scene" aria-hidden="true"><div class="kicker">Three ideas become one design</div><div class="merge"><span>Midnight kite</span><span>Crescent moon</span><span>Mint + plum</span><svg viewBox="0 0 84 84"><use href="#moon-kite"/></svg></div></div>
+<div class="scene s2 print-placement" aria-hidden="true"><div class="kicker">Place the artwork · Printify prototype</div><svg viewBox="0 0 250 132"><path class="shirt" d="M78 22l26-12c4 16 34 16 38 0l26 12 41 31-22 26-20-13v59H81V66L61 79 39 53Z"/><rect class="placement-box" x="100" y="44" width="46" height="46" rx="3"/><g class="artwork-drop"><use href="#moon-kite" x="103" y="47" width="40" height="40"/></g></svg></div>
+<div class="scene s3 try-on" aria-hidden="true"><div class="kicker">Back to the group chat · design preview</div><div class="try-on-group"><div class="avatar-1"><svg viewBox="0 0 68 84" aria-hidden="true"><circle cx="34" cy="19" r="12" fill="currentColor"/><path d="M23 33 12 38 2 55l12 8 5-6v23h30V57l5 6 12-8-10-17-11-5c-3 5-6 7-11 7s-8-2-11-7Z" fill="#20372f" stroke="#99c0ac" stroke-width="1.2"/><use href="#moon-kite" x="24" y="48" height="20" width="20"/></svg><b>Maya</b></div><div class="avatar-2"><svg viewBox="0 0 68 84" aria-hidden="true"><circle cx="34" cy="19" r="12" fill="currentColor"/><path d="M23 33 12 38 2 55l12 8 5-6v23h30V57l5 6 12-8-10-17-11-5c-3 5-6 7-11 7s-8-2-11-7Z" fill="#20372f" stroke="#99c0ac" stroke-width="1.2"/><use href="#moon-kite" x="24" y="48" height="20" width="20"/></svg><b>Sam</b></div><div class="avatar-3"><svg viewBox="0 0 68 84" aria-hidden="true"><circle cx="34" cy="19" r="12" fill="currentColor"/><path d="M23 33 12 38 2 55l12 8 5-6v23h30V57l5 6 12-8-10-17-11-5c-3 5-6 7-11 7s-8-2-11-7Z" fill="#20372f" stroke="#99c0ac" stroke-width="1.2"/><use href="#moon-kite" x="24" y="48" height="20" width="20"/></svg><b>Lee</b></div></div><span class="try-on-note">Three contributors. One shared design. Mockups only.</span></div><div class="poster print-poster"><div class="kicker">From chat to shirt</div><div class="print-steps"><div><b>Group chat</b><span>Three ideas</span></div><i aria-hidden="true">›</i><div><b>Artwork</b><svg aria-hidden="true" viewBox="0 0 84 84"><use href="#moon-kite"/></svg></div><i aria-hidden="true">›</i><div><b>Placement</b><span>Shared preview</span></div></div></div>
+</div><figcaption id="print-caption"><span>Illustrated concept · prototype, not a checkout</span><button type="button" data-play hidden>Play chat to shirt</button></figcaption></figure></article>
+<article class="story" id="concierge"><div class="story-text"><p class="slug">Portfolio concierge · Dec 2026</p><h2>It said “locking that in” before the booking existed.</h2><p>My tests caught it. Now it says “booked” only after the calendar confirms. <strong>Try it: the dot in the corner of this page is the guide.</strong></p><a class="case" href="https://jonbold11.github.io/portfolio/evidence/concierge.html">How it's built and tested</a></div>
+<figure class="film small" data-film="guide" aria-labelledby="guide-caption"><div class="frame">
+<div class="scene s0 chat-scene" aria-hidden="true"><div class="kicker">Test conversation</div><span class="bubble"><b>Visitor</b> Tuesday at 2 works.</span><span class="bubble guide"><b>Guide</b> Locking that in!</span></div>
+<div class="scene s1" aria-hidden="true"><div class="kicker">Meanwhile, on the calendar</div><div class="cal"><span>Tuesday · 2:00 PM</span><b>No booking yet</b></div><div class="flag">Said too early</div></div>
+<div class="scene s2" aria-hidden="true"><div class="kicker">The rule and test I added</div><div class="paper single rule"><span>Rule</span><b>Say “booked” only after the calendar confirms.</b><i></i><i></i></div></div>
+<div class="scene s3 chat-scene" aria-hidden="true"><div class="kicker">Now</div><span class="bubble"><b>Visitor</b> Tuesday at 2 works.</span><span class="bubble guide"><b>Guide</b> Checking the calendar…</span><span class="bubble guide"><b>Guide</b> You're booked. The invite is on its way.</span></div>
+<div class="poster"><div class="kicker">129 code tests · 19 behavior tests</div><blockquote>“Booked” only after the calendar confirms.</blockquote><span class="credit">Caught in testing, before launch.</span></div>
+</div><figcaption id="guide-caption"><span>Illustrated reenactment <span aria-hidden="true">·</span> Silent</span><button type="button" data-play hidden>Play the catch</button></figcaption></figure></article>
+<article class="story" id="army"><div class="story-text"><p class="slug">U.S. Army · Iraq, 2004–05</p><h2>I was the only one loading radio encryption. So I trained my backup.</h2><p>No single point of failure. I still build that way.</p>
+<div class="xtags">
+<details><summary><span>Asked sheikhs what to build</span><i aria-hidden="true">›</i><b>Requirements before code</b></summary><p>Iraq, 2004–05. My assessments with local leaders became building plans, including a rebuilt courthouse in Baghdad.</p></details>
+<details><summary><span>Kept a truck-tracking network running</span><i aria-hidden="true">›</i><b>Keeps automations monitored</b></summary><p>Kuwait, 2010–11. As a sergeant I led an eight-person section running the systems that tracked our trucks during the drawdown.</p></details>
+<details><summary><span>No classified access without clearance</span><i aria-hidden="true">›</i><b>Least privilege for AI</b></summary><p>Kuwait, 2010–11. I issued access to the classified network (SIPRNet) only after clearance. My AI runs in a throwaway copy and can run only its task's check.</p></details>
+</div><a class="case" href="https://jonbold11.github.io/portfolio/#service">Read the service stories</a></div>
+<figure class="film small radio-handoff" data-film="army" aria-labelledby="army-caption" aria-describedby="army-description"><div class="frame"><svg width="0" height="0" class="radio-defs" aria-hidden="true" focusable="false"><defs>
 
-<section class="guide" id="concierge">
-  <div>
-    <p class="label">Portfolio concierge · Dec 2026</p>
-    <h2>The AI guide on this page. I built it.</h2>
-    <p class="lede2">It shows you around, books a real interview on my calendar, and keeps the conversation going as you move between pages.</p>
-    <p class="evidence"><a href="https://jonbold11.github.io/portfolio/#concierge">the story</a> <a href="https://jonbold11.github.io/portfolio/evidence/concierge.html">how it's built and tested</a></p>
-  </div>
-  <div>
-    <p class="bridge"><b>Try it now.</b> The guide is at the bottom right of your screen. Talk to it or type. Book a call is at the bottom left.</p>
-    <details class="more"><summary>What's behind it</summary>
-      <ol class="steps"><li>Answers only from an approved snapshot of this portfolio</li><li>Checks my calendars before it offers a time</li><li>Says "booked" only after the calendar confirms</li></ol>
-      <p class="fine">129 automated code tests · 19 behavior tests run as simulated conversations · calls end at 5 minutes · AI wrote the code; I set the requirements, the rules and the tests, and made every go-live decision · built on a reusable receptionist kit that no paying client uses yet</p>
-    </details>
-  </div>
-</section>
-
-<section class="built" id="watch">
-  <div class="clip">
-    <video src="media/watch-demo.mp4" poster="media/watch-demo-poster.jpg" autoplay muted loop playsinline preload="metadata"
-      aria-label="Demo: a timer is set on the round parent dial, rainbow fluid drains on the watch, a leaf appears, a tap reveals an ant for the letter A, and the dial moves on to B."></video>
-  </div>
-  <div class="about">
-    <p class="label">Built for real people</p>
-    <h2>A watch and parent dial I built for my daughter.</h2>
-    <p class="lede2">No phone needed, and she can see time pass.</p>
-    <details class="more"><summary>How it works</summary>
-      <ol class="steps"><li>Set it on the dial</li><li>Time drains away</li><li>Tap the leaf</li><li>Meet the letter's creature</li></ol>
-      <p class="fine">Two ESP32 devices talking wirelessly · 15 automated test programs · AI wrote the firmware; I set the requirements and tested it on the real devices</p>
-    </details>
-  </div>
-</section>
-
-<section class="said" id="handoff">
-  <div>
-    <p class="label">Handed over · in her words</p>
-    <h2>I built her an automation, taught her AI, and she outgrew it.</h2>
-    <p class="lede2">That's the goal: you end up able to run it, and build on it, without me.</p>
-    <p class="fine">Built in Make · started with TikTok, then adapted for other platforms in about a week · she reported using it for seven to eight months</p>
-  </div>
-  <figure>
-    <blockquote>Jon built me a TikTok automation, and we spent about a week adapting it for other platforms. I used it for seven or eight months, and along the way <mark>he taught me how to use AI on my own.</mark> I eventually outgrew the workflow, but it helped me get started. Now I run a social media marketing agency and manage several mortgage broker accounts, and even helped UWM create their two-day, in-person AI course for loan officers.</blockquote>
-    <figcaption><img src="media/p-pointer.jpg" alt="P. Pointer" width="160" height="160" loading="lazy"><div><b>P. Pointer</b><span>Runs a social media marketing agency</span></div></figcaption>
-  </figure>
-</section>
-
-<section class="timeline" id="pixtokai">
-  <p class="label">Independent project · 2024</p>
-  <h2>PixTokAi</h2>
-  <p>I built a prototype connecting generated artwork to Printify through Firebase and REST APIs. I worked with JSON payloads for image uploads, product variants, and print placement.</p>
-  <p class="evidence"><a href="https://jonbold11.github.io/portfolio/#pixtokai">read the full-log entry</a></p>
-</section>
-
-<section class="timeline" id="path">
-  <p class="label">The path</p>
-  <h2>Service, recovery, and AI.</h2>
-  <div class="e2x" role="img" aria-label="Timeline: Iraq 2004 to 2005; Kuwait 2010 to 2011; recovery from injuries sustained in military service from 2011 onward, continuing to the present; Eggheaded Steel independent projects from 2017 to present alongside that recovery; PixTokAi in 2024 and Token Tracker in 2026.">
-    <div class="ruler" id="ruler" aria-hidden="true"></div>
-    <div class="legend">
-      <div><span class="yr">2004–05</span> <b>Iraq</b>: civil affairs, radios and encryption</div>
-      <div><span class="yr">2010–11</span> <b>Kuwait</b>: sergeant, led an eight-person section</div>
-      <div><span class="yr">2011–now</span> <b>Recovery</b> from injuries sustained in military service</div>
-      <div><span class="yr">2017–now</span> <b>Eggheaded Steel</b>: independent projects (recovery continued)</div>
-      <div class="ai"><span class="yr">2024</span> <b>● PixTokAi</b></div>
-      <div class="ai"><span class="yr">2026</span> <b>● Token Tracker</b></div>
-    </div>
-  </div>
-  <p class="gapline"><span>After my service, I spent years recovering from injuries sustained in military service.</span> In 2017 I started my own company, Eggheaded Steel, and kept building while I recovered, first artwork, then an app wired to real APIs, then AI workflows other people could run without me. That fight is what I bring to your problems.</p>
-</section>
-
-<footer>
-  <p class="deeper"><a href="https://jonbold11.github.io/portfolio/">Read the full log →</a></p>
-  <p class="contact"><span class="avail">Queens, New York · remote</span><a href="mailto:jserrano1130@gmail.com">jserrano1130@gmail.com</a><a href="tel:+19297200186">929-720-0186</a><a href="https://github.com/JonBold11">github</a></p>
-</footer>
-</main>
-
+<g id="radio-set-room">
+  <rect width="400" height="196" rx="8" fill="url(#radio-light)"/>
+  <path d="M24 27h111v88H24zM34 36h91v69H34z" fill="#1c2a22" stroke="#586c5e"/>
+  <path d="M79.5 36v69M34 70h91" stroke="#51665a"/>
+  <path d="M267 29h105v43H267z" fill="#202d24" stroke="#50675a"/>
+  <path d="M281 45h74m-74 11h52" stroke="#637b6b" stroke-width="2"/>
+  <path d="M174 113q0-10 10-10h42q10 0 10 10v45h-62z" fill="#121a15" stroke="#829286" stroke-width="2"/>
+</g>
+<g id="radio-set-desk">
+  <path d="M38 142h324v16H38z" fill="#8f8164"/><path d="M43 158h314v28H43z" fill="#3e382e"/>
+  <path d="M43 159h314" stroke="#b4a17a" opacity=".7"/>
+  <rect x="271" y="100" width="68" height="38" rx="4" fill="#161f1a" stroke="#9aaa9e" stroke-width="2"/>
+  <rect x="280" y="108" width="22" height="10" rx="1.5" fill="#50665a"/>
+  <circle cx="323" cy="114" r="5" fill="#9eae9e"/><path d="M280 127h13m4 0h6m4 0h6" stroke="#91a094" stroke-width="1.6"/>
+  <path d="M332 100V77" stroke="#b7c8bb" stroke-width="2" stroke-linecap="round"/>
+  <path d="M338 132q14 1 11 10" fill="none" stroke="#17231a" stroke-width="2"/>
+</g>
+<radialGradient id="radio-light" cx=".76" cy=".57" r=".73"><stop stop-color="#314638"/><stop offset=".63" stop-color="#202c24"/><stop offset="1" stop-color="#111914"/></radialGradient>
+<linearGradient id="radio-jon-cloth" x1=".92" y1=".21" x2=".08" y2=".91"><stop stop-color="#728e78"/><stop offset=".52" stop-color="#3e5b48"/><stop offset="1" stop-color="#203329"/></linearGradient>
+<linearGradient id="radio-backup-cloth" x1=".95" y1=".1" x2=".10" y2=".95"><stop stop-color="#c0a275"/><stop offset=".58" stop-color="#806a4c"/><stop offset="1" stop-color="#443c30"/></linearGradient>
+<linearGradient id="radio-skin-lit" x1=".97" y1=".43" x2=".08" y2=".64"><stop stop-color="#c89f7e"/><stop offset=".5" stop-color="#94735a"/><stop offset="1" stop-color="#493e32"/></linearGradient>
+<g id="radio-set-jon">
+  <path d="M160 142l3-22c2-10 7-16 16-20l16-7 14-3 14 9c8 3 14 7 18 15l4 13-13 7-8-10 1 18z" fill="url(#radio-jon-cloth)" stroke="#192a20" stroke-width="1.6"/>
+  <path d="M184 99l9 7 17 4 11-11m-31 8-5 19m29-15 5 22m-51-13 13-5m-15 15 19-4" stroke="#adbea6" stroke-opacity=".42" fill="none" stroke-width="1.25"/>
+  <path d="M192 91l2-13 17-4 6 16 4 7-14 6-15-8z" fill="url(#radio-skin-lit)"/>
+  <path d="M187 64c-2-12 4-20 17-21 12 0 18 6 20 15l-1 6 4 6-4 3-1 7-8 7-12 2-8-7-3-10z" fill="url(#radio-skin-lit)" stroke="#312d24" stroke-width="1"/>
+  <path d="M189 75c-6-4-10-16-7-23 2-6 8-10 15-12 6-2 16-2 22 2l6 7-2 10-6-7-13 3-6 7-4 13-2 6z" fill="#202721"/>
+  <path d="M191 50q10-11 26-6m-19 22q-5-4-5 2l2 5m22-11 4-1" fill="none" stroke="#b8ae8d" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M179 102q-10 5-13 14m57-14q11 5 15 16" fill="none" stroke="#a2b49e" stroke-opacity=".55" stroke-width="1.5"/>
+</g>
+<g id="radio-set-backup">
+  <path d="M160 142l4-23c3-9 8-14 16-18l13-6 19-3 14 8c10 3 14 8 18 17l4 11-12 8-11-12 1 18z" fill="url(#radio-backup-cloth)" stroke="#2b271d" stroke-width="1.7"/>
+  <path d="M184 100l10 8 16 4 12-11m-32 9-7 18m33-15 6 20m-53-14 14-5m-16 17 17-5" stroke="#ded0ae" stroke-opacity=".48" fill="none" stroke-width="1.25"/>
+  <path d="M192 92l1-14 17-3 8 18 4 6-13 5-15-8z" fill="url(#radio-skin-lit)"/>
+  <path d="M184 73c-5-9-4-18 1-24 4-7 11-9 20-8 10 0 18 7 20 15l-1 8 3 6-4 3-2 7-8 7-12 1-8-6z" fill="url(#radio-skin-lit)" stroke="#3d2e24" stroke-width="1"/>
+  <path d="M190 81q-8 4-13-1-8-8 0-15-3-15 8-23 12-8 25-3 13 4 15 17-7 4-14-5-4 8-12 13l-3 9-1 9-3 10-7-1z" fill="#2d2822"/>
+  <path d="M179 63q-2-12 7-19 10-7 20-4m-28 28q-6 6 2 10m17-10q-4-4-5 1l2 5m23-12 4-1" fill="none" stroke="#b69e7c" stroke-opacity=".56" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M178 103q-9 5-12 14m60-14q11 4 16 17" fill="none" stroke="#d7c39c" stroke-opacity=".63" stroke-width="1.55"/>
+</g>
+<g id="radio-set-answer">
+  <path d="M226 120l22 11 28-13" fill="none" stroke="#a7815d" stroke-width="8" stroke-linecap="round"/>
+  <rect x="280" y="108" width="22" height="10" rx="1.5" fill="#a4ffd1"/>
+  <rect x="236" y="34" width="145" height="27" rx="5" fill="#13231b" stroke="#8de5b7"/>
+  <path d="m245 47 4 4 7-8" fill="none" stroke="#a4ffd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="262" y="51" fill="#d6fbea" font-family="system-ui,sans-serif" font-size="10.4" font-weight="750">ENCRYPTION LOADED</text>
+</g>
+</defs></svg><div class="scene s0 radio-shot" aria-hidden="true"><svg class="radio-set-svg" viewBox="0 0 400 196" aria-hidden="true" focusable="false"><use href="#radio-set-room"/><use href="#radio-set-jon"/><use href="#radio-set-desk"/><path d="M224 119l26 11 28-14" fill="none" stroke="#8b9b7d" stroke-width="8" stroke-linecap="round"/></svg><span class="radio-stage">I loaded the encryption</span></div><div class="scene s1 radio-shot" aria-hidden="true"><svg class="radio-set-svg" viewBox="0 0 400 196" aria-hidden="true" focusable="false"><use href="#radio-set-room"/><use href="#radio-set-jon" transform="translate(-58 -24) scale(.9 1.12)"/><path d="M140 102q16 1 32 16l28 10" fill="none" stroke="#718d73" stroke-width="5" stroke-linecap="round"/><use href="#radio-set-backup"/><use href="#radio-set-desk"/><path d="M226 120l22 11 28-13" fill="none" stroke="#a7815d" stroke-width="8" stroke-linecap="round"/></svg><span class="radio-stage">I trained a cleared backup</span></div><div class="scene s2 radio-shot" aria-hidden="true"><svg class="radio-set-svg" viewBox="0 0 400 196" aria-hidden="true" focusable="false"><use href="#radio-set-room"/><use href="#radio-set-backup"/><use href="#radio-set-desk"/><use href="#radio-set-answer"/></svg><span class="radio-stage">She loaded it on her own</span></div><div class="poster radio-shot"><svg class="radio-set-svg" viewBox="0 0 400 196" aria-hidden="true" focusable="false"><use href="#radio-set-room"/><use href="#radio-set-backup"/><use href="#radio-set-desk"/><use href="#radio-set-answer"/></svg><span class="radio-stage">She loaded it without me</span></div></div><figcaption id="army-caption"><span>Illustrated reenactment <span aria-hidden="true">·</span> Silent</span><button type="button" data-play hidden>Play the radio handoff</button></figcaption><span id="army-description" class="radio-readable">At the same desk, Jon loads the radio’s encryption and then trains a cleared backup. In the last shot, she completes the task alone. The status graphic is illustrative, not an equipment interface.</span></figure></article>
+<article class="story" id="watch"><div class="story-text"><p class="slug">The Zoe watch · Sep 2026</p><h2>She can't read a clock yet. So time drains away.</h2><p>A watch and parent dial I built for my daughter. No phone needed.</p>
+<ol class="steps4"><li>Set it on the dial</li><li>Time drains away</li><li>Tap the leaf</li><li>Meet the letter's creature</li></ol>
+<a class="case" href="https://jonbold11.github.io/portfolio/#watch">How it was built and tested</a></div>
+<figure class="film small real"><video src="media/watch-demo.mp4" poster="media/watch-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo: a timer is set on the round parent dial, rainbow fluid drains on the watch, a leaf appears, a tap reveals an ant for the letter A, and the dial moves on to B."></video><figcaption><span>Real devices <span aria-hidden="true">·</span> Silent</span><span>2 devices · 15 test programs</span></figcaption></figure></article>
+<article class="story path" id="path"><div class="story-text"><p class="slug">The path</p><h2>Service, recovery, and AI.</h2><p>After the Army, I spent years recovering from injuries sustained in military service. In 2017 I started my own company, Eggheaded Steel, and kept building while I recovered. Artwork came first, then an app wired to real APIs. Since 2024 it's been AI workflows that other people run.</p></div>
+<figure class="path-map original-ruler" aria-label="Career timeline">
+<div class="path-ruler" aria-hidden="true">
+  <div class="path-axis"></div>
+  <span class="path-service" style="--x:4%;--w:5.6%">Iraq</span>
+  <span class="path-service" style="--x:28%;--w:5.6%">Kuwait</span>
+  <span class="path-band path-recovery">Recovery</span>
+  <span class="path-band path-work">Eggheaded Steel</span>
+  <i class="path-dot" style="--x:86%" title="PixTokAi"></i>
+  <i class="path-dot" style="--x:95.4%" title="Token Tracker"></i>
+  <span class="path-year" style="--x:4%">2004</span>
+  <span class="path-year" style="--x:28%">2010</span>
+  <span class="path-year" style="--x:56%">2017</span>
+  <span class="path-year" style="--x:96%">now</span>
+</div>
+<ul class="path-legend">
+  <li><span>2004–05</span><strong>Iraq</strong></li>
+  <li><span>2010–11</span><strong>Kuwait</strong></li>
+  <li><span>2011–now</span><strong>Recovery</strong></li>
+  <li><span>2017–now</span><strong>Eggheaded Steel</strong></li>
+  <li class="path-milestone"><span>2024</span><strong>PixTokAi</strong></li>
+  <li class="path-milestone"><span>2026</span><strong>Token Tracker</strong></li>
+</ul>
+</figure></article>
+</section></main>
+<footer class="shell footer" id="contact"><div><strong>Queens, New York · Fully remote</strong><p>U.S. Army Reserve veteran · Founder, Independent Projects at Eggheaded Steel, Inc.</p></div><nav aria-label="Further information"><a href="https://jonbold11.github.io/portfolio/">Full project log</a><a href="mailto:jserrano1130@gmail.com">Email Jon</a><a class="phone" href="tel:+19297200186">929-720-0186</a><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener">Book a call</a></nav></footer>
 <script>
-// ---------- climb chart ----------
-(function(){
-  const pts=[
-    {l:"First method",s:"First try",v:8.3,n:"missed goal",d:"8.3% fewer tokens. The AI barely used the code map I gave it."},
-    {l:"Improved context",s:"Context",v:24.0,n:"fixed cause",d:"24.0% fewer. Delivered the context where the AI would use it."},
-    {l:"Lean setup",s:"Lean",v:51.2,n:"thinner tests",d:"51.2% fewer, but a blind AI reviewer found thinner tests."},
-    {l:"Today",s:"Today",v:40.7,n:"quality back",d:"40.7% fewer, average of 2 runs. Most thorough tests on 2 of 3 tasks, judged blind.",now:1}
-  ];
-  const box=document.getElementById('climb'), svg=document.querySelector('#climb svg');
-  const W=Math.max(340,Math.min(560,box.clientWidth)),H=W<420?280:300,L=36,R=14,T=30,B=46, y0=0,y1=60;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const x=i=>L+(W-L-R)*(i+.5)/pts.length, y=v=>T+(H-T-B)*(1-(v-y0)/(y1-y0));
-  const NS='http://www.w3.org/2000/svg';
-  const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
-  // grid
-  [0,25,50].forEach(g=>{el('line',{x1:L,x2:W-R,y1:y(g),y2:y(g),stroke:g===50?'#45474A':'#CFC7B6','stroke-width':g===50?1.5:1,'stroke-dasharray':g===50?'5 4':''});
-    el('text',{x:L-8,y:y(g)+4,'text-anchor':'end','font-family':'IBM Plex Mono','font-size':11,fill:'#6B6A66'}).textContent=g+'%';});
-  el('text',{x:L+4,y:y(50)-7,'text-anchor':'start','font-family':'IBM Plex Mono','font-size':11,fill:'#45474A'}).textContent='my 50% goal';
-  // line
-  const d=pts.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p.v)).join(' ');
-  const path=el('path',{d,fill:'none',stroke:'#C4410C','stroke-width':2.5,'stroke-linejoin':'round'});
-  const len=path.getTotalLength(); path.style.strokeDasharray=len; path.style.strokeDashoffset=len;
-  // points and labels
-  const tip=document.querySelector('#climb .tip');
-  pts.forEach((p,i)=>{
-    el('circle',{cx:x(i),cy:y(p.v),r:p.now?7:5.5,fill:p.now?'#C4410C':'#F2EEE5',stroke:'#C4410C','stroke-width':2.5});
-    el('text',{x:x(i),y:y(p.v)-14,'text-anchor':'middle','font-family':'Fraunces','font-weight':800,'font-size':p.now?22:17,fill:'#16181A'}).textContent=p.v+'%';
-    el('text',{x:x(i),y:H-B+20,'text-anchor':'middle','font-family':'IBM Plex Mono','font-size':11,fill:'#16181A','font-weight':500}).textContent=W<480?p.s:p.l;
-    el('text',{x:x(i),y:H-B+35,'text-anchor':'middle','font-family':'IBM Plex Mono','font-size':W<480?9.5:10.5,fill:p.now?'#C4410C':'#6B6A66'}).textContent=p.n;
-    const hit=el('rect',{x:x(i)-(W-L-R)/pts.length/2,y:T-10,width:(W-L-R)/pts.length,height:H-T-B+10,fill:'transparent'});
-    hit.addEventListener('mousemove',e=>{const b=box.getBoundingClientRect();tip.innerHTML=`<b>${p.l}</b><br>${p.d}`;
-      tip.style.left=Math.min(e.clientX-b.left+12,b.width-tip.offsetWidth-4)+'px';tip.style.top=(e.clientY-b.top+12)+'px';tip.classList.add('on')});
-    hit.addEventListener('mouseleave',()=>tip.classList.remove('on'));
-  });
-  const go=()=>{path.style.transition='stroke-dashoffset 1.4s cubic-bezier(.3,.7,.2,1)';path.style.strokeDashoffset=0};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) path.style.strokeDashoffset=0;
-  else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.3}).observe(box);
-})();
-
-// respect reduced-motion: don't autoplay the demo
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('.built video');v.removeAttribute('autoplay');v.pause();v.controls=true;}
-// ---------- timeline ----------
-(function(){
-  const box=document.getElementById('ruler');
-  function draw(){
-    const W=box.clientWidth,Y0=2003,Y1=2028.4,x=y=>(y-Y0)/(Y1-Y0)*W;let h='';
-    [2004,2010,2017,'now'].forEach(y=>{const v=y==='now'?2026.95:y;h+=`<div class="tick" style="left:${x(v)}px"><span>${y}</span></div>`});
-    h+=`<div class="br" style="left:${x(2004)}px;width:${x(2005.4)-x(2004)}px"><span>Iraq</span></div>`;
-    h+=`<div class="br" style="left:${x(2010)}px;width:${x(2011.4)-x(2010)}px"><span>Kuwait</span></div>`;
-    // recovery runs from 2011 to now; Eggheaded Steel sits inside it from 2017, so the band shows both at once
-    h+=`<div class="band recovery" style="left:${x(2011.5)}px;width:${x(2026.95)-x(2011.5)}px"><span style="left:auto;right:6px;transform:none">Recovery</span></div>`;
-    h+=`<div class="band projects" style="left:${x(2017.25)}px;width:${x(2026.95)-x(2017.25)}px"><span>Eggheaded Steel</span></div>`;
-    [[2024.5,'PixTokAi'],[2026.85,'Token Tracker']].forEach(([y,t])=>h+=`<div class="pt" style="left:${x(y)}px" title="${t}"></div>`);
-    box.innerHTML=h;
+'use strict';
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+const filmSettings = {
+ handoff: {marks:[0,2200,4900,7400,11000], replay:'Replay handoff'},
+ address: {marks:[0,1700,3500,4900,7300,11100], replay:'Replay address check'},
+ print: {marks:[0,3500,6600,9650,13600], replay:'Replay chat to shirt'},
+ token: {marks:[0,2100,4250,7100,11300], replay:'Replay the decision'},
+ army: {marks:[0,2000,4500,8000], replay:'Replay the radio handoff'},
+ guide: {marks:[0,2600,4900,7400,11200], replay:'Replay the catch'}
+};
+for (const film of document.querySelectorAll('[data-film]')) {
+ const {marks,replay} = filmSettings[film.dataset.film];
+ const button = film.querySelector('[data-play]');
+ const visual = film.querySelector('.frame') || film.querySelector('svg');
+ const scenes = [...film.querySelectorAll('.scene')];
+ const label = button.textContent;
+ let timers = [], queued, observer, visible = false, autoCount = 0, optedOut = false;
+ let mode = null;
+ const canObserve = Boolean(visual && 'IntersectionObserver' in window);
+ function resetVisual() {
+  timers.forEach(clearTimeout); timers = [];
+  film.classList.remove('playing');
+  delete film.dataset.step;
+  scenes.forEach(el => el.classList.remove('on'));
+ }
+ function cancelQueue() { clearTimeout(queued); queued = undefined; }
+ function finish() {
+  cancelQueue(); resetVisual(); mode = null;
+  button.textContent = autoCount || button.textContent !== label ? replay : label;
+  button.hidden = reduced.matches;
+ }
+ function schedule(delay) {
+  cancelQueue();
+  if (!visible || document.hidden || reduced.matches || optedOut || autoCount >= 3 || mode) return;
+  queued = setTimeout(() => {
+   queued = undefined;
+   if (visible && !document.hidden && !reduced.matches && !optedOut && autoCount < 3 && !mode) start('auto');
+  },delay);
+ }
+ function start(kind) {
+  if (kind === 'auto') autoCount++;
+  mode = kind;
+  button.hidden = false;
+  button.textContent = 'Stop animation';
+  film.classList.add('playing');
+  function stage(i) {
+   if (i === marks.length - 1) {
+    const automatic = mode === 'auto';
+    finish();
+    if (automatic && autoCount < 3) schedule(650);
+    return;
+   }
+   film.dataset.step = i;
+   scenes.forEach((el,j) => el.classList.toggle('on',i === j));
   }
-  draw(); addEventListener('resize',draw);
-})();
+  stage(0);
+  timers = marks.slice(1).map((t,i) => setTimeout(() => stage(i+1),t));
+ }
+ function fits() {
+  return canObserve && visual.getBoundingClientRect().height <= document.documentElement.clientHeight;
+ }
+ function updateIdleControl() {
+  if (mode) return;
+  button.hidden = reduced.matches || (fits() && !optedOut && autoCount === 0);
+ }
+ updateIdleControl();
+ button.addEventListener('click', () => {
+  if (reduced.matches) return;
+  const stopRequested = Boolean(mode);
+  optedOut = true;
+  cancelQueue();
+  if (stopRequested) finish();
+  else start('manual');
+ });
+ reduced.addEventListener('change', () => {
+  if (reduced.matches) finish();
+  else { updateIdleControl(); schedule(450); }
+ });
+ document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+   cancelQueue();
+   if (mode === 'auto') finish();
+  } else schedule(450);
+ });
+ if (canObserve) {
+  observer = new IntersectionObserver(([entry]) => {
+   visible = entry.isIntersecting && entry.intersectionRatio >= 1;
+   if (visible) schedule(450);
+   else {
+    cancelQueue();
+    if (mode === 'auto') finish();
+   }
+  },{threshold:[0,1]});
+  observer.observe(visual);
+  window.addEventListener('resize',updateIdleControl,{passive:true});
+ }
+}
+
 </script>
 <!-- concierge:body -->
 <script data-concierge-keep>window.__cPage && window.__cPage.end();</script>
-<style data-concierge-keep>.concierge-book{position:fixed;left:16px;bottom:16px;z-index:9999}@media (max-width:640px){.concierge-book{bottom:104px}}</style>
-<div data-concierge-keep class="concierge-book">
-  <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2D5OYDY-Ww3iSx4lx5DXhQa_nmi0KkE_DOUBD2SGAjnJ_-I2tiPBt9dK67D6pxEvLQK7Pd34A3" target="_blank" rel="noopener" style="display:inline-block;background:#1f1d1a;color:#fff;padding:11px 16px;border-radius:999px;text-decoration:none;font:600 14px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)">Book a call</a>
-</div>
-<elevenlabs-convai agent-id="agent_7401m8x4jc7ke9eaw2n2j4k00kg9"></elevenlabs-convai>
+<div class="guide-dock" id="guide-dock"><div class="guide-orb"><elevenlabs-convai agent-id="agent_7401m8x4jc7ke9eaw2n2j4k00kg9" variant="tiny" start-collapsed="always"></elevenlabs-convai></div><button type="button" class="guide-label" id="guide-label">Talk to my AI concierge</button></div>
 <script data-concierge-keep src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 <script data-concierge-keep src="/portfolio/concierge/layer-nav.js"></script>
 <!-- /concierge:body -->
-</body>
-</html>
+<script>
+// The label opens the guide too: it presses the widget's own button (the widget listens for pointer events).
+// While the text chat is open, the dock releases the widget so its full panel can use the whole screen.
+(function(){
+  const dock=document.getElementById('guide-dock'), w=document.querySelector('elevenlabs-convai');
+  const root=()=>w&&w.shadowRoot;
+  const label=document.getElementById('guide-label');
+  // keep the tap on the label from counting as a tap "outside" the widget, which would close it again
+  for(const t of ['pointerdown','mousedown','pointerup','mouseup','touchstart','touchend']) label.addEventListener(t,e=>e.stopPropagation());
+  label.addEventListener('click',e=>{
+    e.stopPropagation();
+    setTimeout(()=>{
+      const b=root()&&root().querySelector('button[aria-label="Open chat"]'); if(!b) return;
+      for(const t of ['pointerdown','mousedown','pointerup','mouseup']) b.dispatchEvent(new (t[0]==='p'?PointerEvent:MouseEvent)(t,{bubbles:true,composed:true}));
+      b.click();
+    },0);
+  });
+  function sync(){const r=root(); const chat=!!(r&&r.querySelector('textarea,input[type="text"]')); dock.classList.toggle('free',chat);}
+  function watch(){const r=root(); if(!r){setTimeout(watch,400);return} new MutationObserver(sync).observe(r,{childList:true,subtree:true}); sync();}
+  watch();
+})();
+</script>
+</body></html>
